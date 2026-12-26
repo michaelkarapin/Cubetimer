@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0F1A2E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cube Timer">
+<meta name="description" content="Speedcubing timer with scrambles for every WCA event, stats, XP, daily quests and an offline cubing buddy.">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADYUlEQVR42u3dMYoUQRiGYacxX0EQXBBMDDUUPIF4A8+xB9lzeAPxBIKpoYkgrCAIegINDMfurSnq/6aafd5851uch5qdwOrDxeWLe9L/WvwTCA7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh/q7X/fSN18+Vrzs5bNXp/7Ig+vnFb/Jr6vPp/7Ip6eHit/k5dc/FS97qPhPTUUsOogUseggUsSilMiyRxmNKwEZjSsBGRUryx5ltGxlZLRsZWRUbC07lbG9mJSxvZiUMXzRtxXV48gfG2u7+WNjbTd/bIzddXIIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7deRwdtzEV7XbcxjSk492i25hubdSuk0MRHPnDY20xf3isLeYPj4GLS+bdSsrI+9jeSvoYu7WE37PkSsZHy0rGx/CVkqsm/+Ue0uPcQyp/kAoOwSHBoeYKn5rw7ep3xcs+ub449UcevXlX8Zv8eP/21B/5/uFnxW/y+PXD3XxbKWLRQaSIRQeRIhalRJY9ymhcCchoXAnIqFhZ9iijZSsjo2UrI6Nia9mpjO3FpIztxaSM4Yu+rageR/7YWNvNHxtru/ljY+yuk0NwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcOjO4+i4jalot+M2piEd7xbdxnRro3adHIrgyB8ea4v5w2NtMX94DFxcMu9WUkbex/ZW0sfYrSX8niVXMj5aVjI+hq8UXozvHtLj3EMqf5AKDsEhwaHmCp+a4MlqM39vOtu3lSIWHUSKWHQQmef5Def8WAnIaFwJyGhcmef5DefEkZHRspWR0bI1z/MbzokjKWN7MSlje3Ge5zf4tqIpP1byx8babv7YWNud5/kNTg7NenIIDsEhwSE4BIfgEByCQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ5Pj6LiNqWi34zamIR3vzvP8BieHJv5YyR8ea4v5w2NtcZ7nN5z/5Ej62N5K+tjemuf5Def/WMn4aFnJ+GhZmef5DSdVeDG+e0iPcw+p/EEqOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4NCd6S/V6i3aMENkBgAAAABJRU5ErkJggg==">
+<title>Cube Timer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&family=Orbitron:wght@600&family=Fredoka:wght@500&family=Bungee&family=Press+Start+2P&family=Pacifico&display=swap">
+<style>
+:root{--bg:#E9EEF3;--surface:#F7F9FB;--ink:#13203A;--muted:#5B6B82;--line:#CBD5E0;--red:#D6342C;--green:#0A9A56;--blue:#1F5FBF;--gold:#B7791F;--ui:Barlow,system-ui,sans-serif;--disp:"Barlow Condensed",Barlow,sans-serif;--tsize:clamp(72px,24vw,220px);--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A2E;--surface:#16233B;--ink:#E8EEF7;--muted:#93A3BC;--line:#2A3A56;--red:#FF5A4E;--green:#35D07F;--blue:#6EA2F5;--gold:#F6C453}}
+:root[data-theme="dark"]{--bg:#0F1A2E;--surface:#16233B;--ink:#E8EEF7;--muted:#93A3BC;--line:#2A3A56;--red:#FF5A4E;--green:#35D07F;--blue:#6EA2F5;--gold:#F6C453}
+:root[data-bg="midnight"]{--bg:#0B1020;--surface:#141B33;--ink:#EAF0FF;--muted:#9AA8C7;--line:#2A3560;--red:#FF5A4E;--green:#35D07F;--blue:#6EA2F5;--gold:#F6C453}
+:root[data-bg="mint"]{--bg:#DDF2E8;--surface:#F2FBF6;--ink:#10382B;--muted:#4D6F61;--line:#B5D8C7;--red:#C62F2F;--green:#0B8A4B;--blue:#1A6C8F;--gold:#A8650A}
+:root[data-bg="grid"]{--bg:#EAF0F7;--surface:#F8FAFD;--ink:#13203A;--muted:#5B6B82;--line:#CBD5E0;--red:#D6342C;--green:#0A9A56;--blue:#1F5FBF;--gold:#B7791F;--page:linear-gradient(#cdd9e8 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#cdd9e8 1px,transparent 1px) 0 0/24px 24px,#EAF0F7}
+:root[data-bg="sunset"]{--bg:#2A1747;--surface:#3A2058;--ink:#FFF0E6;--muted:#E1BFD0;--line:#6B3A79;--red:#FF7A6B;--green:#5EE0A0;--blue:#FFC46B;--gold:#FFD76B;--page:linear-gradient(160deg,#2A1747,#6B2D6E 55%,#C4544F)}
+:root[data-bg="neon"]{--bg:#090514;--surface:#150B2B;--ink:#F3E9FF;--muted:#B09BD6;--line:#4B2A7F;--red:#FF3D8B;--green:#3DFFB0;--blue:#3EE6E6;--gold:#FFE23D;--page:radial-gradient(circle at 20% 0,#2A0F55,transparent 55%),#090514}
+:root[data-bg="ocean"]{--bg:#D8EEF7;--surface:#F2FAFD;--ink:#0B2F45;--muted:#4E7388;--line:#AFD3E3;--red:#C4452F;--green:#0E8F6A;--blue:#0B6FA8;--gold:#A8650A;--page:linear-gradient(180deg,#BEE6F5,#E6F6FB 60%,#CFEAF6)}
+:root[data-bg="forest"]{--bg:#0E1F17;--surface:#16301F;--ink:#E6F4EA;--muted:#98B8A2;--line:#2D5A3C;--red:#FF7A66;--green:#5EE08F;--blue:#7CC4F5;--gold:#F2D067;--page:linear-gradient(160deg,#0B1A12,#1B3B26 60%,#0E2418)}
+:root[data-bg="sakura"]{--bg:#FBE6EE;--surface:#FFF5F8;--ink:#4A1D33;--muted:#8A5C73;--line:#F0C3D3;--red:#D1385F;--green:#2E9E6B;--blue:#B04A8F;--gold:#B8741A;--page:linear-gradient(180deg,#FBD7E4,#FFF0F5)}
+:root[data-bg="space"]{--bg:#050816;--surface:#121935;--ink:#E9EEFF;--muted:#9AA5D6;--line:#29336B;--red:#FF6B7A;--green:#4FF0B2;--blue:#8CB4FF;--gold:#FFD76B;--page:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 60%,#cfe 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 72%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 25% 85%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 38%,#fff 50%,transparent 51%),#050816}
+:root[data-bg="lava"]{--bg:#1B0A07;--surface:#2B110B;--ink:#FFEFE5;--muted:#E0AE96;--line:#6A2A18;--red:#FF6A4D;--green:#7DE08A;--blue:#FFB347;--gold:#FFD166;--page:linear-gradient(160deg,#1B0A07,#5A1A0C 55%,#C2410C)}
+:root[data-bg="aurora"]{--bg:#07161C;--surface:#0F2630;--ink:#E8FBF6;--muted:#8FBFC0;--line:#1F4B57;--red:#FF7A8A;--green:#5CF2B0;--blue:#86B8FF;--gold:#FFE08A;--page:linear-gradient(160deg,#07161C 0%,#0C3B3A 40%,#3B1F6B 100%)}
+:root[data-bg="candy"]{--bg:#F5F8FC;--surface:#FFFFFF;--ink:#13203A;--muted:#5B6B82;--line:#D7DFEC;--red:#D6342C;--green:#0A9A56;--blue:#1F5FBF;--gold:#B7791F;--page:linear-gradient(135deg,#FFD9D5 25%,transparent 25%) -16px 0/32px 32px,linear-gradient(225deg,#D4E6FF 25%,transparent 25%) -16px 0/32px 32px,linear-gradient(315deg,#D6F5DF 25%,transparent 25%) 0 0/32px 32px,linear-gradient(45deg,#FFF0C2 25%,#F5F8FC 25%) 0 0/32px 32px}
+:root[data-font="mono"]{--ui:"Space Mono",ui-monospace,monospace;--disp:"Space Mono",ui-monospace,monospace;--tsize:clamp(52px,15vw,150px);--fs:14px}
+:root[data-font="orbit"]{--ui:Orbitron,system-ui,sans-serif;--disp:Orbitron,system-ui,sans-serif;--tsize:clamp(46px,13vw,130px);--fs:13px}
+:root[data-tsz="s"]{--tmul:.75}:root[data-tsz="l"]{--tmul:1.2}:root[data-tsz="xl"]{--tmul:1.45}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--page,var(--bg));background-attachment:fixed;color:var(--ink);font:var(--fs)/1.4 var(--ui);touch-action:manipulation;-webkit-text-size-adjust:100%}
+button{font:600 14px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:38px}
+input[type=number]{width:72px}
+input[type=checkbox]{width:22px;height:22px}
+h2{margin:0 0 10px;font:600 20px var(--disp)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+
+/* ---- pager ---- */
+#pager{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+#pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;position:relative;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#pager.locked{overflow-x:hidden}
+#dots{position:fixed;left:0;right:0;bottom:calc(4px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:2px;z-index:30;transition:opacity .25s}
+#dots button{width:26px;height:26px;min-height:0;padding:0;border:0;background:transparent;display:grid;place-items:center}
+#dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.45;transition:all .2s}
+#dots button.on::before{opacity:1;background:var(--ink);transform:scale(1.3)}
+#dots.hide{opacity:0;pointer-events:none}
+#cancelInsp{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:6}
+
+/* ---- page 1: timer ---- */
+#p1{overflow:hidden}
+#timer{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;border:6px solid transparent;transition:border-color .15s}
+#time{font-weight:600;line-height:1;font-family:var(--disp);font-size:calc(var(--tsize)*var(--tmul,1));font-variant-numeric:tabular-nums}
+#hint{color:var(--muted);font-size:15px;min-height:1.4em;padding:0 20px}
+#reward{min-height:1.4em;color:var(--gold);font-weight:600;padding:0 16px}
+#timer.inspect{border-color:var(--blue)}#timer.inspect #time{color:var(--blue)}
+#timer.holding{border-color:var(--red)}#timer.holding #time{color:var(--red)}
+#timer.ready{border-color:var(--green)}#timer.ready #time{color:var(--green)}
+#timer.running{touch-action:none}
+#timer.sub{animation:flashsub .9s ease-out}#timer.sub #hint{color:var(--blue);font-weight:600}
+#timer.pb{border-color:var(--gold);animation:flashpb 1.4s ease-out}#timer.pb #hint{color:var(--gold);font-weight:600}
+@keyframes flashsub{0%{box-shadow:inset 0 0 0 0 var(--blue)}40%{box-shadow:inset 0 0 80px 6px var(--blue)}100%{box-shadow:inset 0 0 0 0 transparent}}
+@keyframes flashpb{0%{transform:translateX(0)}10%{transform:translateX(-8px)}20%{transform:translateX(8px)}30%{transform:translateX(-5px)}40%{box-shadow:inset 0 0 120px 12px var(--gold);transform:translateX(3px)}55%{transform:translateX(0)}100%{box-shadow:inset 0 0 0 0 transparent}}
+#scrTop{position:absolute;left:0;right:0;top:0;z-index:5;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 8px;text-align:center;font:500 clamp(18px,4.6vw,30px)/1.35 var(--disp);letter-spacing:.04em;word-spacing:.3em;pointer-events:none;transition:opacity .2s}
+#evTag{position:absolute;left:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:5;color:var(--muted);font:600 14px var(--ui);pointer-events:none}
+#miniNet{position:absolute;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:clamp(84px,24vw,128px);z-index:5;opacity:.9;pointer-events:none;transition:opacity .2s}
+#miniNet svg{width:100%;display:block}
+body.solving #scrTop,body.solving #miniNet,body.solving #evTag{opacity:0}
+
+/* ---- page 2: stats ---- */
+.pg{max-width:760px;margin:0 auto;padding:16px 16px 46px;display:grid;gap:14px}
+.pghead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pghead h1{margin:0;font:600 28px var(--disp)}
+.evrow{display:flex;gap:8px;align-items:center}
+.evrow select{flex:1;font-weight:600}
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lv{font:600 22px var(--disp)}
+.xpbar{flex:1;min-width:120px;height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:var(--green)}
+.xptxt{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.coins{font:600 22px var(--disp);color:var(--gold)}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0}
+.stat:last-child{border:0}
+.stat span,.cap{color:var(--muted)}
+.stat b{font:600 28px var(--disp);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar button{flex:1;min-width:90px}
+ol{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto}
+li{border-bottom:1px solid var(--line)}li:last-child{border:0}
+.row{display:flex;justify-content:space-between;width:100%;border:0;border-radius:4px;padding:6px 4px;font-weight:500;font-size:16px;font-variant-numeric:tabular-nums;min-height:44px}
+.row i{color:var(--muted);font-style:normal}
+.row.on{background:var(--bg)}
+.empty{color:var(--muted);padding:6px 0}
+#trend{width:100%;height:80px;display:block;margin-top:10px}
+#net{width:100%;max-width:200px;display:block;margin:6px auto 0}
+#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 20px}
+#settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
+#settings .sub-h{grid-column:1/-1;color:var(--muted);font:600 13px var(--ui);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:6px}
+
+/* ---- page 3: character ---- */
+.chibiBox{display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 0 0;position:relative}
+#chibi{width:min(230px,62vw);height:auto;overflow:visible}
+#bubble{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button.on{border-color:var(--green);color:var(--green)}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px;background:var(--bg)}
+.item.eq{border-color:var(--green)}
+.sw{height:44px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:22px}
+#chat{display:grid;gap:8px;max-height:250px;overflow-y:auto;padding:2px}
+.msg{padding:8px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;font-size:15px}
+.msg.me{justify-self:end;background:var(--blue);color:#fff}
+.msg.bot{justify-self:start;background:var(--bg);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{font-weight:500;font-size:13px;min-height:34px;padding:4px 10px}
+#askForm{display:flex;gap:8px;margin-top:8px}
+#askForm input{flex:1}
+
+/* ---- effects ---- */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#banner{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);font:700 clamp(40px,13vw,104px)/1 var(--disp);color:var(--gold);text-shadow:0 4px 28px rgba(0,0,0,.4);opacity:0;pointer-events:none;z-index:50;text-align:center;letter-spacing:.04em;white-space:nowrap}
+#banner small{display:block;font:600 clamp(18px,5vw,32px) var(--ui);letter-spacing:.08em;margin-top:8px;color:var(--ink)}
+#banner.show{animation:pop 2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-22px)}}
+#chibi .bodyg{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#chibi.hop .bodyg{animation:hop .55s ease-out 3}
+@media (prefers-reduced-motion:reduce){#timer.pb,#timer.sub,#banner.show,#chibi .bodyg{animation-duration:.01s}}
+#typeBox{display:flex;gap:8px;justify-content:center;align-items:center;padding:0 16px;margin-top:8px}
+#typeBox #typeIn{width:min(58vw,240px);font-size:22px;text-align:center;min-height:48px;font-variant-numeric:tabular-nums}
+#typeBox button{min-height:48px;padding:8px 16px}
+body.typing #timer{cursor:default}
+.quest{display:grid;gap:5px;padding:8px 0;border-bottom:1px solid var(--line)}.quest:last-child{border:0}
+.qrow{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.qbar{height:8px;border-radius:5px;background:var(--bg);border:1px solid var(--line);overflow:hidden}.qbar i{display:block;height:100%;background:var(--blue)}
+.quest.done .qbar i{background:var(--green)}.quest.done b{color:var(--green)}
+@media (max-height:480px){#time{font-size:calc(min(var(--tsize),30vh)*var(--tmul,1))}#scrTop{font-size:clamp(13px,3.4vh,18px)!important;padding-top:8px}#miniNet{width:90px;bottom:calc(40px + env(safe-area-inset-bottom,0px))}}
+:root[data-bg="gold"]{--bg:#2A2106;--surface:#3D3109;--ink:#FFF6D5;--muted:#D8C68A;--line:#6E5A14;--red:#FF7A6B;--green:#5EE08F;--blue:#86B8FF;--gold:#FFD166}
+:root[data-bg="cherry"]{--bg:#2B0710;--surface:#42101C;--ink:#FFE9EE;--muted:#E0A7B4;--line:#7A2438;--red:#FF7A6B;--green:#5EE08F;--blue:#86B8FF;--gold:#FFD166}
+:root[data-bg="slate"]{--bg:#1C232E;--surface:#283140;--ink:#EDF2F9;--muted:#A5B1C4;--line:#3D4A5F;--red:#FF7A6B;--green:#5EE08F;--blue:#86B8FF;--gold:#FFD166}
+:root[data-bg="lemon"]{--bg:#FFF6BF;--surface:#FFFCE6;--ink:#3A3305;--muted:#6E6425;--line:#E5D77A;--red:#C62F2F;--green:#0B7A41;--blue:#1F5FBF;--gold:#8A5A08}
+:root[data-bg="grape"]{--bg:#1E0F33;--surface:#2E1A4A;--ink:#F3E9FF;--muted:#BFA8E0;--line:#55348A;--red:#FF7A6B;--green:#5EE08F;--blue:#86B8FF;--gold:#FFD166}
+:root[data-bg="cloud"]{--bg:#E8ECF4;--surface:#FFFFFF;--ink:#1B2540;--muted:#5F6B85;--line:#CCD4E3;--red:#C62F2F;--green:#0B7A41;--blue:#1F5FBF;--gold:#8A5A08}
+:root[data-font="fredoka"]{--ui:"Fredoka",system-ui,sans-serif;--disp:"Fredoka",system-ui,sans-serif;--tsize:clamp(40px,13vw,120px);--fs:15px}
+:root[data-font="bungee"]{--ui:"Bungee",system-ui,sans-serif;--disp:"Bungee",system-ui,sans-serif;--tsize:clamp(40px,13vw,120px);--fs:15px}
+:root[data-font="pixel"]{--ui:"Press Start 2P",system-ui,sans-serif;--disp:"Press Start 2P",system-ui,sans-serif;--tsize:clamp(40px,9vw,120px);--fs:11px}
+:root[data-font="script"]{--ui:"Pacifico",system-ui,sans-serif;--disp:"Pacifico",system-ui,sans-serif;--tsize:clamp(40px,13vw,120px);--fs:15px}
+</style>
+</head>
+<body>
+<div id="pager">
+  <section class="page" id="p0" aria-label="School" style="overflow:hidden"><iframe id="school" title="Cube Algorithm School" style="display:block;width:100%;height:100%;border:0"></iframe></section>
+
+  <!-- PAGE 1: TIMER -->
+  <section class="page" id="p1" aria-label="Timer">
+    <div id="scrTop"></div>
+    <div id="timer" role="button" tabindex="-1" aria-label="Timer">
+      <div id="time">0.00</div>
+      <div id="hint"></div>
+      <div id="reward"></div>
+      <div id="typeBox" hidden><input id="typeIn" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="1234 = 12.34" aria-label="Type your solve time"><button id="typeAdd" type="button">Add</button></div>
+    </div>
+    <button id="cancelInsp" type="button" hidden>Cancel inspection</button>
+    <div id="evTag"></div>
+    <div id="miniNet"><svg id="miniSvg" viewBox="0 0 120 90" aria-hidden="true"></svg></div>
+  </section>
+
+  <!-- PAGE 2: SOLVES / EVENTS / SETTINGS -->
+  <section class="page" id="p2" aria-label="Solves and settings">
+    <div class="pg">
+      <div class="pghead"><h1>Solves</h1><button id="newScr" type="button">New scramble</button></div>
+      <div class="panel evrow"><span class="cap">Event</span><select id="evSel" aria-label="Event"></select></div>
+      <div class="panel hud">
+        <span class="lv" id="lv">Level 1</span>
+        <div class="xpbar" role="progressbar" aria-label="XP progress"><i id="xpfill"></i></div>
+        <span class="xptxt" id="xptxt">0 / 75 XP</span>
+        <span class="coins" id="coins">0 coins</span>
+      </div>
+      <div class="panel" id="questPanel"><h2>Daily quests</h2><div id="questList"></div><div class="cap" id="questNote" style="margin-top:8px"></div></div>
+      <div class="panel">
+        <div class="stat"><span>Best</span><b id="best">–</b></div>
+        <div class="stat"><span>Average of 5</span><b id="ao5">–</b></div>
+        <div class="stat"><span>Average of 12</span><b id="ao12">–</b></div>
+        <div class="stat"><span>Solves</span><b id="count">0</b></div>
+      </div>
+      <div class="panel">
+        <div class="bar">
+          <button id="plus2" type="button">+2 last</button>
+          <button id="dnf" type="button">DNF last</button>
+          <button id="del" type="button">Delete last</button>
+          <button id="clear" type="button">Clear all</button>
+        </div>
+        <ol id="list"></ol>
+        <svg id="trend" viewBox="0 0 300 80" preserveAspectRatio="none" aria-label="Recent solve times"></svg>
+      </div>
+      <div class="panel" id="drawPanel">
+        <div class="cap"><span id="netLabel">Current scramble</span><button id="cur" type="button" hidden>Back to current</button></div>
+        <svg id="net" viewBox="0 0 120 90" role="img" aria-label="Scrambled cube, unfolded"></svg>
+      </div>
+      <div class="panel" id="settings">
+        <label>Inspection (15 s)<input type="checkbox" data-k="insp"></label>
+        <label>Hold to start
+          <select data-k="hold"><option value="0">Instant</option><option value="0.3">0.3 s</option><option value="0.55">0.55 s</option></select></label>
+        <label>Decimals
+          <select data-k="dec"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label>Hide time while solving<input type="checkbox" data-k="hide"></label>
+        <label>3x3 scramble length<input type="number" data-k="len" min="10" max="30"></label>
+        <label>Show scramble drawing<input type="checkbox" data-k="draw"></label>
+        <label>Theme
+          <select data-k="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <div class="sub-h">Timer</div>
+        <label>Timing style
+          <select data-k="mode"><option value="timer">Timer (hold and release)</option><option value="type">Typing (enter your time)</option></select></label>
+        <label>Timer size
+          <select data-k="tsz"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Huge</option></select></label>
+        <label>Keep screen awake<input type="checkbox" data-k="wake"></label>
+        <div class="sub-h">Effects and feedback</div>
+        <label>Celebration effects<input type="checkbox" data-k="fx"></label>
+        <label>Sounds<input type="checkbox" data-k="snd"></label>
+        <label>Inspection beeps (8 s, 12 s)<input type="checkbox" data-k="beep"></label>
+        <label>Vibration (phones)<input type="checkbox" data-k="vib"></label>
+        <label>Sub-goal (seconds)<input type="number" data-k="goal" min="1" max="600" step="0.5"></label>
+        <div class="sub-h">Data</div>
+        <label>Export solves<button id="exp" type="button">Download CSV</button></label>
+        <label>Backup file<span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button id="bkExp" type="button">Export</button><button id="bkImp" type="button">Restore</button></span></label>
+        <input id="impFile" type="file" accept=".json,application/json" hidden>
+        <label>Auto-backup (every 30 s)<span style="display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span id="syncState" style="color:var(--muted);text-align:right">This device only</span><button id="syncBtn" type="button">Back up now</button></span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: CHARACTER -->
+  <section class="page" id="p3" aria-label="Character">
+    <div class="pg">
+      <div class="pghead"><h1>Cubie</h1><span class="coins" id="coins3">0 coins</span></div>
+      <div class="chibiBox"><svg id="chibi" viewBox="0 -30 200 280" role="img" aria-label="Chibi cube buddy"></svg></div>
+      <div id="bubble">Hi! Ask me anything about cubing.</div>
+      <div class="panel">
+        <div id="chat" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form id="askForm"><input type="text" id="askIn" placeholder="Ask about cubes, F2L, OLL, PLL, tips…" autocomplete="off" enterkeyhint="send"><button type="submit">Ask</button></form>
+      </div>
+      <div class="panel">
+        <h2>Wardrobe and shop</h2>
+        <div id="shopMsg" class="cap" style="margin-bottom:10px;color:var(--muted)">Earn coins by solving: 8 per solve, more for sub-goal solves and personal bests.</div>
+        <div class="tabs" id="shopTabs"></div>
+        <div id="shopgrid" class="shopgrid" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="dots"><button type="button" aria-label="School page"></button><button type="button" class="on" aria-label="Timer page"></button><button type="button" aria-label="Solves page"></button><button type="button" aria-label="Character page"></button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="banner" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const DEF = { insp: false, hold: 0.3, dec: 2, hide: false, len: 20, draw: true, theme: 'auto', tsz: 'm', wake: false, fx: true, snd: true, beep: true, vib: true, goal: 15, ev: '333', mode: 'timer' };
+let S = { ...DEF }, SOLVES = {};
+try { Object.assign(S, JSON.parse(localStorage.getItem('cubetimer.settings') || '{}')); } catch (e) {}
+try {
+  const raw = JSON.parse(localStorage.getItem('cubetimer.solves') || '[]');
+  const evs = JSON.parse(localStorage.getItem('cubetimer.solvesByEvent') || 'null');
+  if (evs && !Array.isArray(evs)) SOLVES = evs;
+  else if (Array.isArray(raw)) SOLVES = { '333': raw };   // migrate old single list into 3x3
+} catch (e) { SOLVES = {}; }
+const EVENTS = [
+  ['333', '3x3x3'], ['222', '2x2x2'], ['444', '4x4x4'], ['555', '5x5x5'], ['666', '6x6x6'], ['777', '7x7x7'],
+  ['333bf', '3x3 Blindfolded'], ['333fm', '3x3 Fewest Moves'], ['333oh', '3x3 One-Handed'],
+  ['clock', 'Clock'], ['minx', 'Megaminx'], ['pyram', 'Pyraminx'], ['skewb', 'Skewb'], ['sq1', 'Square-1'],
+  ['444bf', '4x4 Blindfolded'], ['555bf', '5x5 Blindfolded']
+];
+if (!EVENTS.some(e => e[0] === S.ev)) S.ev = '333';
+const evName = id => (EVENTS.find(e => e[0] === id) || ['', id])[1];
+let solves = SOLVES[S.ev] = SOLVES[S.ev] || [];
+const save = () => { try { localStorage.setItem('cubetimer.solvesByEvent', JSON.stringify(SOLVES)); } catch (e) {} markDirty('solves_' + S.ev); };
+const saveS = () => { try { localStorage.setItem('cubetimer.settings', JSON.stringify(S)); } catch (e) {} markDirty('settings'); };
+let G = { xp: 0, coins: 0, owned: ['classic', 'barlow', 'skin_blue', 'hat_none', 'face_smile', 'acc_none'], bg: 'classic', font: 'barlow', skin: 'skin_blue', hat: 'hat_none', face: 'face_smile', acc: 'acc_none' };
+try { Object.assign(G, JSON.parse(localStorage.getItem('cubetimer.game') || '{}')); } catch (e) {}
+if (!Array.isArray(G.owned)) G.owned = ['classic', 'barlow'];
+['skin_blue', 'hat_none', 'face_smile', 'acc_none'].forEach(i => { if (!G.owned.includes(i)) G.owned.push(i); });
+const saveG = () => { try { localStorage.setItem('cubetimer.game', JSON.stringify(G)); } catch (e) {} markDirty('game'); };
+
+/* ---------- time helpers ---------- */
+const val = s => s.dnf ? Infinity : s.t + s.p * 1000;
+const pad = n => String(n).padStart(2, '0');
+function fmt(ms, d = S.dec) {
+  if (ms === null || ms === undefined) return '–';
+  if (!isFinite(ms)) return 'DNF';
+  const u = 10 ** (3 - d), t = Math.floor(ms / u) * u;
+  const m = Math.floor(t / 60000), s = Math.floor(t / 1000) % 60;
+  const f = String(t % 1000).padStart(3, '0').slice(0, d);
+  return m ? m + ':' + pad(s) + '.' + f : s + '.' + f;
+}
+function avg(n) {
+  if (solves.length < n) return null;
+  const v = solves.slice(-n).map(val).sort((a, b) => a - b);
+  if (v.filter(x => !isFinite(x)).length > 1) return Infinity;
+  const mid = v.slice(1, -1);
+  return mid.reduce((a, b) => a + b, 0) / mid.length;
+}
+const bestOf = arr => { const f = arr.map(val).filter(isFinite); return f.length ? Math.min(...f) : null; };
+const rnd = n => Math.random() * n | 0;
+const pick = a => a[rnd(a.length)];
+
+/* ---------- cube model + scramble drawing ---------- */
+const COL = { U: '#F5F5F5', D: '#F6D31B', F: '#1FA85B', B: '#2563D6', R: '#D93A2F', L: '#F28C1F' };
+// n = outward normal, r = screen-right, d = screen-down (as seen on the unfolded net), ox/oy = net offset in cells
+const FACES = {
+  U: { n: [0, 1, 0],  r: [1, 0, 0],  d: [0, 0, 1],  ox: 3, oy: 0 },
+  L: { n: [-1, 0, 0], r: [0, 0, 1],  d: [0, -1, 0], ox: 0, oy: 3 },
+  F: { n: [0, 0, 1],  r: [1, 0, 0],  d: [0, -1, 0], ox: 3, oy: 3 },
+  R: { n: [1, 0, 0],  r: [0, 0, -1], d: [0, -1, 0], ox: 6, oy: 3 },
+  B: { n: [0, 0, -1], r: [-1, 0, 0], d: [0, -1, 0], ox: 9, oy: 3 },
+  D: { n: [0, -1, 0], r: [1, 0, 0],  d: [0, 0, -1], ox: 3, oy: 6 }
+};
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+// rotate v by -90 degrees about unit axis a (clockwise when looking at the face from outside)
+function rotCW(v, a) {
+  const c = [a[1] * v[2] - a[2] * v[1], a[2] * v[0] - a[0] * v[2], a[0] * v[1] - a[1] * v[0]], k = dot(a, v);
+  return [-c[0] + a[0] * k + 0, -c[1] + a[1] * k + 0, -c[2] + a[2] * k + 0];
+}
+function solvedCube() {
+  const st = [];
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++)
+    for (const k in FACES) if (dot([x, y, z], FACES[k].n) === 1) st.push({ p: [x, y, z], n: [...FACES[k].n], c: k });
+  return st;
+}
+function applyScramble(str) {
+  const st = solvedCube();
+  for (const mv of str.trim().split(/\s+/)) {
+    if (!FACES[mv[0]]) continue;
+    const a = FACES[mv[0]].n, times = mv[1] === "'" ? 3 : mv[1] === '2' ? 2 : 1;
+    for (const s of st) if (dot(s.p, a) === 1) for (let i = 0; i < times; i++) { s.p = rotCW(s.p, a); s.n = rotCW(s.n, a); }
+  }
+  return st;
+}
+/* ---------- drawings for every event ---------- */
+const add3=(...v)=>v.reduce((a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]), mul3=(a,k)=>a.map(x=>x*k), sub3=(a,b)=>add3(a,mul3(b,-1)), unit=a=>mul3(a,1/Math.hypot(...a)), mix=(a,b,t)=>add3(mul3(a,1-t),mul3(b,t)), mid3=p=>mul3(add3(...p),1/p.length);
+const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const spin=(v,a,t)=>add3(mul3(v,Math.cos(t)),mul3(cross3(a,v),Math.sin(t)),mul3(a,dot(a,v)*(1-Math.cos(t))));
+const wrap=(inner,x,y,w,h)=>`<svg x="0" y="0" width="120" height="90" viewBox="${x} ${y} ${w} ${h}">${inner}</svg>`;
+const poly=(p,c)=>`<polygon points="${p.map(q=>q.join(',')).join(' ')}" fill="${c}" stroke="#222" stroke-width=".6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+function cubeNet(str,n){
+  const st=[];
+  for(const k in FACES){const f=FACES[k];for(let i=0;i<n;i++)for(let j=0;j<n;j++)st.push({p:add3(mul3(f.n,n-1),mul3(f.r,2*i-n+1),mul3(f.d,2*j-n+1)),n:[...f.n],c:k});}
+  for(const mv of str.trim().split(/\s+/)){
+    const m=mv.match(/^(\d?)([UDLRFB])(w?)(['2]?)$/);if(!m)continue;
+    const a=FACES[m[2]].n,depth=m[3]?+m[1]||2:1,times=m[4]==="'"?3:m[4]==='2'?2:1;
+    for(const s of st)if(dot(s.p,a)>=n+1-2*depth)for(let i=0;i<times;i++){s.p=rotCW(s.p,a);s.n=rotCW(s.n,a);}
+  }
+  const z=30/n;
+  return st.map(s=>{const f=Object.values(FACES).find(f=>same(f.n,s.n));const x=f.ox*10+(dot(s.p,f.r)+n-1)/2*z,y=f.oy*10+(dot(s.p,f.d)+n-1)/2*z;return `<rect x="${x}" y="${y}" width="${z}" height="${z}" fill="${COL[s.c]}" stroke="#222" stroke-width="${n>4?.25:.5}"/>`;}).join('');
+}
+/* any regular solid, from its face normals (faces sit at distance 1) */
+function solid(N){
+  const top=Math.max(...N.slice(1).map(m=>dot(N[0],m)));
+  return N.map(n=>{
+    const nb=N.map((m,i)=>i).filter(i=>Math.abs(dot(n,N[i])-top)<.01);
+    const u=unit(sub3(N[nb[0]],mul3(n,dot(n,N[nb[0]])))),w=cross3(n,u),ang=i=>Math.atan2(dot(N[i],w),dot(N[i],u));
+    nb.sort((a,b)=>ang(a)-ang(b));
+    const v=nb.map((i,k)=>{const s=add3(n,N[i],N[nb[(k+1)%nb.length]]);return mul3(s,1/dot(s,n));});
+    return {n,nb,v};
+  });
+}
+/* lay the faces flat by folding each one out from its parent */
+function unfold(F,root,kids){
+  const f=F[root],u=unit(sub3(f.v[1],f.v[0])),w=cross3(f.n,u),c=mid3(f.v);
+  const map={[root]:x=>[dot(sub3(x,c),u),-dot(sub3(x,c),w)]},queue=[root];
+  for(const p of queue)for(const q of F[p].nb){
+    if(map[q]||queue.length>=kids)continue;
+    const [A,B]=F[p].v.filter(a=>F[q].v.some(b=>Math.hypot(...sub3(a,b))<.01));
+    const e=unit(sub3(B,A)),a=map[p](A),b=map[p](B),l=Math.hypot(b[0]-a[0],b[1]-a[1]),e2=[(b[0]-a[0])/l,(b[1]-a[1])/l];
+    let n2=[-e2[1],e2[0]];const pc=map[p](mid3(F[p].v));
+    if((pc[0]-a[0])*n2[0]+(pc[1]-a[1])*n2[1]>0)n2=mul3([...n2,0],-1).slice(0,2);
+    map[q]=x=>{const d=sub3(x,A),t=dot(d,e),s=Math.hypot(...sub3(d,mul3(e,t)));return[a[0]+e2[0]*t+n2[0]*s,a[1]+e2[1]*t+n2[1]*s];};
+    queue.push(q);
+  }
+  return map;
+}
+function turnNet(F,stickers,moves,groups,colors){
+  for(const [axis,cut,angle,invert] of moves)for(const s of stickers)
+    if((dot(mid3(s.p),axis)>cut)!==!!invert)s.p=s.p.map(v=>spin(v,axis,angle));
+  const maps={},pts=[];
+  for(const g of groups){const m=unfold(F,g.root,g.size);for(const i in m)maps[i]=x=>{const q=m[i](x);return[q[0]*(g.flip||1)+g.dx,q[1]*(g.flip||1)];};}
+  const out=stickers.map(s=>{const c=mid3(s.p);let k=0;F.forEach((f,i)=>{if(dot(c,f.n)>dot(c,F[k].n))k=i;});const p=s.p.map(maps[k]);pts.push(...p);return poly(p,colors[s.c]);}).join('');
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
+  return wrap(out,x-.1,y-.1,Math.max(...xs)-x+.2,Math.max(...ys)-y+.2);
+}
+function pyraNet(str){
+  const V=[[0,1,0],[0,-1/3,-.9428],[-.8165,-1/3,.4714],[.8165,-1/3,.4714]],F=solid(V.map(v=>mul3(v,-1))),st=[];
+  F.forEach((f,c)=>{const [a,b,d]=f.v,P=(i,j)=>add3(a,mul3(sub3(b,a),i/3),mul3(sub3(d,a),j/3));
+    for(let i=0;i<3;i++)for(let j=0;i+j<3;j++){st.push({c,p:[P(i,j),P(i+1,j),P(i,j+1)]});if(i+j<2)st.push({c,p:[P(i+1,j),P(i+1,j+1),P(i,j+1)]});}});
+  const moves=str.split(/\s+/).filter(Boolean).map(m=>{const k='ULBR',i=k.indexOf(m[0].toUpperCase()),tip=m[0]===m[0].toLowerCase();const axis=V[[0,2,1,3][i]];return[axis,tip?1.667:.333,(m[1]?1:-1)*2*Math.PI/3];});
+  return turnNet(F,st,moves,[{root:1,size:4,dx:0}],['#1FA85B','#F6D31B','#2563D6','#D93A2F']);
+}
+function skewbNet(str){
+  const keys=['F','U','D','L','R','B'],F=solid(keys.map(k=>FACES[k].n)),st=[];
+  F.forEach((f,c)=>{const m=f.v.map((v,i)=>mix(v,f.v[(i+1)%4],.5));st.push({c,p:m});f.v.forEach((v,i)=>st.push({c,p:[v,m[i],m[(i+3)%4]]}));});
+  const A={R:[1,-1,-1],U:[-1,1,-1],L:[-1,-1,1],B:[-1,-1,-1]};
+  const moves=str.split(/\s+/).filter(m=>A[m[0]]).map(m=>[unit(A[m[0]]),0,(m[1]?1:-1)*2*Math.PI/3]);
+  return turnNet(F,st,moves,[{root:0,size:6,dx:0}],keys.map(k=>COL[k]));
+}
+function megaNet(str){
+  const h=1/Math.sqrt(5),r=2*h,ring=(y,a)=>[r*Math.sin(a*Math.PI/180),y,r*Math.cos(a*Math.PI/180)];
+  const N=[[0,1,0],...[0,72,144,216,288].map(a=>ring(h,a)),...[36,108,180,252,324].map(a=>ring(-h,a)),[0,-1,0]],F=solid(N),st=[];
+  F.forEach((f,c)=>{const o=f.n,v=f.v,inner=v.map(x=>mix(o,x,.45));st.push({c,p:inner});
+    v.forEach((x,i)=>{const nx=v[(i+1)%5],pv=v[(i+4)%5],a=mix(x,nx,.38),b=mix(x,pv,.38),z=mix(nx,x,.38);st.push({c,p:[x,a,inner[i],b]});st.push({c,p:[a,z,inner[(i+1)%5],inner[i]]});});});
+  const deg=Math.PI/180;
+  const moves=str.split(/\s+/).filter(Boolean).map(m=>m[0]==='U'?[N[0],.72,(m[1]?72:-72)*deg]:m[0]==='R'?[N[5],.72,(m[1]==='+'?1:-1)*144*deg,true]:[N[0],.72,(m[1]==='+'?-1:1)*144*deg,true]);
+  return turnNet(F,st,moves,[{root:0,size:6,dx:0},{root:11,size:6,dx:4.6,flip:-1}],['#F5F5F5','#1FA85B','#D93A2F','#2563D6','#F6D31B','#8E44C8','#FFF0A8','#5EC8F2','#F28C1F','#7ED957','#F48FB1','#9AA0A6']);
+}
+function clockNet(str){
+  const S={UR:[1,2,4,5],DR:[4,5,7,8],DL:[3,4,6,7],UL:[0,1,3,4],U:[0,1,2,3,4,5],R:[1,2,4,5,7,8],D:[3,4,5,6,7,8],L:[0,1,3,4,6,7],ALL:[0,1,2,3,4,5,6,7,8]},C={0:2,2:0,6:8,8:6};
+  const d=[Array(9).fill(0),Array(9).fill(0)];let side=0;
+  for(const t of str.split(/\s+/)){if(t==='y2'){side=1;continue;}const m=t.match(/^([A-Z]+)(\d)([+-])$/);if(!m)continue;const v=+m[2]*(m[3]==='+'?1:-1);
+    for(const i of S[m[1]]){d[side][i]+=v;if(i in C)d[1-side][C[i]]-=v;}}
+  let o='';
+  d.forEach((face,s)=>{o+=`<circle cx="${30+s*66}" cy="30" r="31" fill="${s?'#9CC7F0':'#1F4E8C'}"/>`;face.forEach((v,i)=>{const x=12+s*66+i%3*18,y=12+(i/3|0)*18,a=v*Math.PI/6;o+=`<circle cx="${x}" cy="${y}" r="7.5" fill="${s?'#1F4E8C':'#E8F1FC'}"/><path d="M${x} ${y}L${x+6*Math.sin(a)} ${y-6*Math.cos(a)}" stroke="${s?'#fff':'#D93A2F'}" stroke-width="1.8" stroke-linecap="round"/>`;});});
+  return wrap(o,-2,-2,130,64);
+}
+function sqSolved(){
+  const layer=(top,cornerFirst,sides)=>{const out=[];let s=0;for(let i=0;i<8;i++){const corner=(i%2===0)===cornerFirst,id=(top?'t':'b')+i;
+    if(corner){out.push({id,top,side:sides[s%4]},{id,top,side:sides[(s+1)%4]});s++;}else out.push({id,top,side:sides[s%4]});}return out;};
+  return [layer(true,true,['B','R','F','L']),layer(false,false,['B','R','F','L'])];
+}
+const sqShift=(l,k)=>l.map((_,i)=>l[(i-k+24)%12]);
+const sqCut=l=>l[11].id!==l[0].id&&l[5].id!==l[6].id;
+function sqMove([t,b],x,y){return[sqShift(t,x),sqShift(b,y)];}
+const sqSlash=([t,b])=>[[...b.slice(0,6),...t.slice(6)],[...t.slice(0,6),...b.slice(6)]];
+function sq1Net(str){
+  let s=sqSolved();
+  for(const t of str.match(/\(-?\d+,-?\d+\)|\//g)||[]){if(t==='/')s=sqSlash(s);else{const [x,y]=t.slice(1,-1).split(',').map(Number);s=sqMove(s,x,y);}}
+  let o='';
+  s.forEach((layer,k)=>{const cx=30+k*68,pt=(deg,r)=>[cx+r*Math.sin(deg*Math.PI/180),30-r*Math.cos(deg*Math.PI/180)];
+    layer.forEach((w,i)=>{const prev=layer[(i+11)%12].id===w.id,next=layer[(i+1)%12].id===w.id,a=i*30,b=a+30;
+      const R=deg=>(prev&&deg===a)||(next&&deg===b)?30:(prev||next)?23:24;
+      const p=[pt(a,R(a)),pt(b,R(b))],q=[pt(a,R(a)*.72),pt(b,R(b)*.72)];
+      o+=poly([[cx,30],q[0],q[1]],COL[w.top?'U':'D'])+poly([q[0],p[0],p[1],q[1]],COL[w.side]);});
+    o+=`<path d="M${pt(0,32)}L${pt(180,32)}" stroke="#888" stroke-width=".8" stroke-dasharray="2"/>`;});
+  return wrap(o,-4,-4,136,68);
+}
+function netSVG(str,ev=S.ev){
+  const n={222:2,444:4,'444bf':4,555:5,'555bf':5,666:6,777:7}[ev];
+  if(ev==='pyram')return pyraNet(str);
+  if(ev==='skewb')return skewbNet(str);
+  if(ev==='minx')return megaNet(str);
+  if(ev==='clock')return clockNet(str);
+  if(ev==='sq1')return sq1Net(str);
+  return cubeNet(str,n||3);
+}
+
+/* ---------- scramble generators for every WCA event ---------- */
+function genNxN(n, len) {
+  const faces = ['U', 'D', 'L', 'R', 'F', 'B'], axis = f => 'UD'.includes(f) ? 0 : 'LR'.includes(f) ? 1 : 2;
+  const out = []; let last = -1, used = [];
+  const wide = n >= 4;
+  const layers = n >= 6 ? ['', '', '', '2', '3'] : n >= 4 ? ['', '', '', '2'] : [''];
+  while (out.length < len) {
+    const f = pick(faces), a = axis(f);
+    if (a === last) { if (used.includes(f)) continue; }
+    else used = [];
+    used.push(f); last = a;
+    let pre = pick(layers);
+    if (n === 4 && !'URF'.includes(f)) pre = '';
+    let name = pre === '2' ? f + 'w' : pre === '3' ? '3' + f + 'w' : f;
+    if (n === 5 || n === 7) { /* keep wide moves simple */ }
+    out.push(name + pick(['', "'", '2']));
+  }
+  return out.join(' ');
+}
+function gen222() { const out = []; let last = ''; while (out.length < 10) { const f = pick(['U', 'R', 'F']); if (f === last) continue; last = f; out.push(f + pick(['', "'", '2'])); } return out.join(' '); }
+function genPyra() {
+  const out = []; let last = '';
+  const tips = ['u', 'l', 'r', 'b'], mv = ['U', 'L', 'R', 'B'];
+  while (out.length < 11) { const f = pick(mv); if (f === last) continue; last = f; out.push(f + pick(['', "'"])); }
+  tips.forEach(t => { if (rnd(3)) out.push(t + pick(['', "'"])); });
+  return out.join(' ');
+}
+function genSkewb() {
+  const out = []; let last = '';
+  while (out.length < 11) { const f = pick(['U', 'L', 'R', 'B']); if (f === last) continue; last = f; out.push(f + pick(['', "'"])); }
+  return out.join(' ');
+}
+function genMega() {
+  const lines = [];
+  for (let i = 0; i < 7; i++) {
+    let l = [];
+    for (let j = 0; j < 10; j++) l.push(pick(['R', 'D']) + pick(['++', '--']));
+    l.push(pick(['U', "U'"])); lines.push(l.join(' '));
+  }
+  return lines.join('\n');
+}
+function genClock() {
+  const pins = ['UR', 'DR', 'DL', 'UL', 'U', 'R', 'D', 'L', 'ALL'];
+  const mv = () => { const v = rnd(12) - 5; return (v < 0 ? Math.abs(v) + '-' : v + '+'); };
+  let s = pins.map(p => p + mv()).join(' ') + ' y2 ' + pins.slice(4).map(p => p + mv()).join(' ');
+  const ps = ['UR', 'DR', 'DL', 'UL'].filter(() => rnd(2));
+  return s + (ps.length ? ' ' + ps.join(' ') : '');
+}
+function genSq1() {
+  let s = sqSolved(); const out = [];
+  while (out.length < 11) {
+    const x = rnd(12) - 5, y = rnd(12) - 5, m = sqMove(s, x, y);
+    if ((x || y) && sqCut(m[0]) && sqCut(m[1])) { s = sqSlash(m); out.push('(' + x + ',' + y + ')'); }
+  }
+  return out.join(' / ') + ' /';
+}
+function genFmc() { return "R' U' F " + genNxN(3, 20) + " R' U' F"; }
+function genBF(n) { return genNxN(n, n === 3 ? 20 : n === 4 ? 40 : 60) + ' ' + pick(['Rw', 'Fw', 'Uw', 'Rw2', 'Fw2', 'Uw2', "Rw'"]) + ' ' + pick(['Fw', 'Uw', "Fw'", 'Uw2']); }
+function gen() {
+  switch (S.ev) {
+    case '222': return gen222();
+    case '444': return genNxN(4, 40);
+    case '555': return genNxN(5, 60);
+    case '666': return genNxN(6, 80);
+    case '777': return genNxN(7, 100);
+    case '333bf': case '333oh': return genNxN(3, S.len);
+    case '333fm': return genFmc();
+    case '444bf': return genBF(4);
+    case '555bf': return genBF(5);
+    case 'minx': return genMega();
+    case 'pyram': return genPyra();
+    case 'skewb': return genSkewb();
+    case 'clock': return genClock();
+    case 'sq1': return genSq1();
+    default: return genNxN(3, S.len);
+  }
+}
+const drawable = () => true;
+let scramble = '', view = -1;
+function newScramble() {
+  scramble = gen(); view = -1;
+  const t = $('#scrTop');
+  t.textContent = scramble;
+  t.style.whiteSpace = scramble.includes('\n') ? 'pre-wrap' : 'normal';
+  t.style.fontSize = scramble.length > 150 ? 'clamp(12px,2.8vw,18px)' : scramble.length > 80 ? 'clamp(14px,3.4vw,22px)' : '';
+  drawNet();
+}
+function drawNet() {
+  const can = S.draw && drawable();
+  $('#drawPanel').hidden = !can;
+  $('#miniNet').hidden = !can;
+  if (!can) return;
+  const sc = view >= 0 && solves[view] && solves[view].s ? solves[view].s : scramble;
+  const svg = netSVG(scramble);
+  $('#miniSvg').innerHTML = svg;
+  $('#net').innerHTML = netSVG(sc);
+  $('#netLabel').textContent = view >= 0 ? 'Scramble of solve ' + (view + 1) : 'Current scramble';
+  $('#cur').hidden = view < 0;
+}
+
+/* ---------- OFFLINE CUBING BOT: knowledge base ---------- */
+const KB = [
+ { k: ['best cube','which cube','what cube','recommend cube','buy cube','new cube','cube for me','good cube','flagship','budget cube','cheap cube','first cube','beginner cube'],
+   a: "Cube picks depend on feel and budget.\n• Flagship: GAN V100 (maglev, very tunable) or GAN 17 MagDrive.\n• Best value: MoYu WeiLong / Super WeiLong, YJ and QiYi flagships are great for half the price.\n• Quiet: Dayan TengYun V2 M.\n• Beginner: MoYu RS3M or GAN 356 M, cheap and reliable.\nTell me your turning style (fast and aggressive, or smooth and controlled) and I'll narrow it down!" },
+ { k: ['best cube for one handed','cube for one handed','one handed cube','best oh cube','best cube for oh','cube for oh'],
+   a: "For one-handed solving, pick a smaller (54-55 mm), lighter cube with softer magnets and good grip, so it is easy to hold and flick with one hand. Flagship lines from GAN and MoYu usually have a light tuning you can try. Keep tension a bit loose and use a thin lube so the layers turn with very little force." },
+ { k: ['aggressive','fast turning','fast turner','power turner','fast style','speedy style'],
+   a: "Aggressive, fast turners want a cube with strong magnets, a bit of weight and good stability so it doesn't lock up or pop. Look at the MoYu WeiLong or Super WeiLong line, the GAN V100 with stronger magnets and tighter tension, or the older Tornado style cubes. Keep tension a little tighter and use a thicker lube to stay in control." },
+ { k: ['smooth','controlled','slow turning','slow turner','careful','lookahead style','relaxed'],
+   a: "Smooth, controlled turners usually like light cubes with softer magnets and looser tension so each layer just glides. A GAN V100 with magnets on the weaker setting, or a Dayan TengYun, suits that well. Looser springs plus a thin silicone lube keeps it feather-light and quiet." },
+ { k: ['lube','lubricant','lubing','silicone','weight 3','weight 5','dna','lube my cube','cube feels'],
+   a: "Basic lube guide:\n• Thin silicone (weight 1-3) on the layers makes it fast and smooth.\n• Thicker (weight 5+) adds control and dampens a loose cube.\n• A drop or two on the core and springs goes a long way.\n• Use less than you think, then turn it in for a few minutes.\nAlways wipe off the extra. A greasy cube feels slow and mushy." },
+ { k: ['tension','spring','adjust','tune','tuning','magnet strength','pop','popping','lock up','locking','catch','catching'],
+   a: "Tuning basics:\n• Popping or locking means loosen tension a bit or soften the magnets.\n• Too floaty or overshooting means tighten tension or go with stronger magnets.\n• Catching on corners can mean dust, so clean it and re-lube.\nChange one thing at a time and give it a few solves before judging." },
+ { k: ['finger trick','fingertrick','finger tricks','faster turning','turn faster','tps','turns per second','regrip','regrips','ergonomic'],
+   a: "Finger trick basics:\n• Use your right index for R, your thumb for U, and your left ring or middle for L.\n• Flick, don't push: R, R' and U, U' should all be flicks.\n• Avoid regrips by choosing algs and rotations that keep your hands in place.\n• Practice a slow, clean solve first, then add speed.\nSmooth beats fast. Fast hands with pauses lose to steady turning." },
+ { k: ['lookahead','look ahead','look-ahead','pauses','pause','flow','smoother solves'],
+   a: "Lookahead is the biggest skill jump. Practice slow solving where you never stop turning, even if each turn is super slow. While solving one F2L pair, find the next one with your eyes. Using the cross and F2L pieces you already tracked, you'll stop pausing and your time will drop fast." },
+ { k: ['inspection','inspect','plan cross','cross plan','plan the cross','15 seconds','15 sec'],
+   a: "Use all 15 seconds. Plan the full cross during inspection, then as you finish it, try to also spot the first F2L pair. Advanced cubers plan the cross plus the first pair, or even the whole first couple of pairs. Practice by solving the cross with your eyes closed to check your plan." },
+ { k: ['cross','white cross','colour neutral','color neutral','neutral'],
+   a: "Always solve the cross on the bottom so you can see the F2L. Colour neutrality means starting the cross on any colour, whichever is easiest. It takes weeks to learn but saves you 0.5 to 1 second a solve in the long run. Start with two colours (white and yellow), then add more." },
+ { k: ['sub 20','sub-20','sub 15','sub-15','sub 10','sub-10','sub 30','sub-30','get faster','improve','how to improve','speed up','plateau','stuck','getting faster','tips'],
+   a: "Goals by level:\n• Sub-30: learn the beginner method well, and get the finger tricks right.\n• Sub-20: switch to CFOP, learn intuitive F2L and 2-look OLL and PLL.\n• Sub-15: full PLL, lookahead, and use all of inspection.\n• Sub-10: full OLL, efficient F2L, and cross plus first pair planning.\nPractice slow, clean solves. Keep a log, analyse your worst solves, and make sure you take short breaks." },
+ { k: ['practice','how to practice','routine','training','drill','drills','how often','how long'],
+   a: "A good practice session: 10-15 minutes of solving, then target a weakness. Do slow solves for lookahead, drill your worst PLL or OLL, then time 5 averages. Short daily sessions (20-30 mins) beat one huge weekly session." },
+ { k: ['pb','personal best','record','plateau stuck'],
+   a: "Chasing a PB? Warm up with 10-20 solves first. Don't force it, a PB often comes when you're relaxed and not thinking about it. Use a full 15 seconds of inspection, and don't stop turning after the cross. Good luck, I'm cheering for you!" },
+ { k: ['beginner method','layer by layer','lbl','learn to solve','how to solve','first time','learn cube','how do i solve','solve a cube'],
+   a: "The beginner method (layer by layer): 1) white cross, 2) white corners, 3) middle layer edges, 4) yellow cross, 5) orient yellow corners, 6) permute corners, 7) permute edges. It's about 6 algorithms. Once you can solve it under about a minute, move on to CFOP." },
+ { k: ['cfop','fridrich','method','which method','roux','zz','petrus','methods'],
+   a: "Methods:\n• CFOP: Cross, F2L, OLL, PLL. Most popular, lots of tutorials, and the choice of most world record holders.\n• Roux: fewer moves, uses M slices, great lookahead and low rotations.\n• ZZ: orients edges first, then very fast block building and a rotationless solve.\nMost people start with CFOP. Try Roux if you like a block-building, intuitive feeling." },
+ { k: ['rotations','rotation','x2','y rotation','cube rotation'],
+   a: "Rotations cost time. Choose a cross colour and plan for cross on the bottom, then try to avoid re-gripping between steps. Learn to make F2L pairs without rotating by using both hands' fingers, and you'll naturally cut down on pauses." },
+ { k: ['one handed','one-handed','oh','left hand','right hand only'],
+   a: "One-handed tips: use a smaller, lighter cube with softer magnets, learn OH-friendly algs (avoid F and B moves where you can), and use your table to help flip the cube. Practice the F-move alternative with your wrist and thumb." },
+ { k: ['2x2','two by two','2 by 2','ortega','eg','cll','tcll'],
+   a: "2x2: solve a face, then orient the last layer, then permute. Common methods are the beginner method, then Ortega, then CLL (42 algs) and EG for advanced. Cube picks: MoYu RS2M, QiYi Warrior S, or the MGC 2x2 are great." },
+ { k: ['4x4','4 by 4','revenge','parity','oll parity','pll parity','reduction','yau'],
+   a: "4x4: use reduction. Solve the centres, then pair the edges, then solve it like a 3x3. You'll get two parities: OLL parity (one flipped edge) and PLL parity (two swapped edges). Learn the algorithms for them. Later, try Yau or Hoya to speed things up." },
+ { k: ['5x5','6x6','7x7','big cube','big cubes'],
+   a: "Big cubes use reduction too: centres, edges, then 3x3 finish. For 5x5 there's no parity (it's like a 3x3 in the end), while 6x6 and 7x7 have parities like 4x4. Practice good fingertricks on wide moves, and use a well-tuned cube." },
+ { k: ['pyraminx','pyra','skewb','megaminx','mega','clock','square-1','square 1','sq1','sq-1'],
+   a: "Quick tips: Pyraminx: solve the tips, then the three-piece layer trick and L4E, and you'll be sub-10 in no time. Skewb: Sarah's intermediate method is great, and Sarah's advanced after that. Megaminx: use the same ideas as the 3x3, with practice on big, flowing turns. Clock: learn the pin order well. Square-1: learn the cubeshape first, then corner and edge permutation." },
+ { k: ['blind','blindfolded','blindfold','solve blindfolded','how to solve blindfolded','how to solve blind','blind solving','bld','memo','memorization','3bld','old pochmann','op','m2','3-style'],
+   a: "Blindfolded: memorise using a letter scheme (like Speffz), then execute with Old Pochmann (one alg for edges, one for corners) or M2/OP. Memorise with a memory palace, like a mental journey around your house. Start with just edges, then add corners." },
+ { k: ['fewest moves','fmc','fewest move'],
+   a: "Fewest Moves: use an NISS and premove approach. Plan a short, efficient solve for 3x3 using skeleton moves, then find insertions to complete. The goal is the shortest solution in 60 minutes. It's more about planning than turning." },
+ { k: ['wca','competition','competitions','compete','official','average of 5','ao5','how competitions work','world cube association'],
+   a: "WCA competitions use a 5-solve average, where the best and worst solves are removed and the middle three are averaged. You can find local competitions at worldcubeassociation.org. Bring your cube, a lubricant, and be ready to be a little nervous. Everyone is super friendly. You'll love it." },
+ { k: ['dnf','plus two','+2','penalty','penalties'],
+   a: "A +2 means two seconds added: you start the solve after 15 seconds in inspection, up to 17. Over 17 seconds in inspection is a DNF. DNFs also apply if the cube isn't completely solved when stopped (or off by more than a layer). In this app you can mark your last solve as +2 or DNF on page 2." },
+ { k: ['nervous','pressure','choke','anxiety','calm','mental','confidence'],
+   a: "Nerves are normal! Take a deep breath, shake your hands, and solve like it's practice. Do a slow-motion warm-up before you start. Focus on lookahead, not the clock. It's only a puzzle, and every solve is a chance to learn." },
+ { k: ['sticker','stickers','stickerless','tiles','tile','sticker or'],
+   a: "Stickerless is the standard for speed: the colours never peel, and it feels consistent. Stickers can be lighter and more grippy for some, but they wear off. For most people, stickerless is the better choice." },
+ { k: ['size','small cube','large cube','55mm','56mm','hand size','big hands','small hands'],
+   a: "Most modern 3x3s are 55 to 57 mm. If you have small hands, look for a 54 to 55 mm cube. Large hands often like 56 to 57 mm. Weight matters too: lighter cubes feel agile, while heavier ones are stable." },
+ { k: ['mat','timer','stackmat','gen timer','gantimer'],
+   a: "A stackmat timer and mat is used at WCA events: you place your hands on the pads and lift to start. You can practise at home with this app by holding the timer until it turns green, then releasing. A mat also protects your cube and helps with grip." },
+ { k: ['thank','thanks','thank you','cheers'], a: "You're welcome! Go get that PB! 🎉" },
+ { k: ['hello','hi','hey','yo','sup','howdy'], a: "Hey! I'm Cubie. Ask me about cubes, lube, F2L, OLL, PLL, finger tricks or how to get faster." },
+ { k: ['who are you','what are you','your name','what can you do','help'], a: "I'm Cubie, your offline cubing buddy! I can help with cube recommendations, lube and tuning, finger tricks, CFOP steps (cross, F2L, OLL, PLL), other puzzles and general tips. Try asking: 'best cube for fast turning' or 'T perm'." }
+];
+
+/* ---------- timer state machine ---------- */
+const timer = $('#timer'), timeEl = $('#time'), hintEl = $('#hint'), pager = $('#pager');
+const touch = matchMedia('(pointer:coarse)').matches;
+const hints = {
+  idle: () => S.mode === 'type' ? 'Type your time below, then press Enter' : S.insp ? (touch ? 'Tap to start inspection' : 'Press space to start inspection')
+                      : (touch ? 'Touch and hold until green, then let go' : 'Hold space until green, then release'),
+  inspect: () => touch ? 'Touch and hold, then let go to start' : 'Hold space, release to start. Esc cancels',
+  holding: () => 'Keep holding…',
+  ready: () => 'Release to start',
+  running: () => touch ? 'Tap anywhere to stop' : 'Press any key to stop'
+};
+let lockTO = 0, state = 'idle', t0 = 0, insp = 0, pend = 0, raf = 0, holdTO = 0, curPage = 0, sx = 0;
+function setState(s) {
+  state = s; timer.className = s === 'idle' ? '' : s;
+  document.body.classList.toggle('solving', s === 'running');
+  $('#dots').classList.toggle('hide', s === 'running' || s === 'holding' || s === 'ready');
+  clearTimeout(lockTO);
+  const hard = s === 'ready' || s === 'running' || !!insp;
+  pager.classList.toggle('locked', hard);
+  if (s === 'holding') lockTO = setTimeout(() => { if (state === 'holding') pager.classList.add('locked'); }, 70);
+  $('#cancelInsp').hidden = !insp;
+  hintEl.textContent = hints[s]();
+  if (s !== 'idle') $('#reward').textContent = '';
+}
+function loop() {
+  const now = performance.now();
+  if (state === 'running') timeEl.textContent = S.hide ? 'Solving' : fmt(now - t0);
+  else if (insp) { const e = (now - insp) / 1000; inspBeeps(e); timeEl.textContent = e < 15 ? Math.ceil(15 - e) : e < 17 ? '+2' : 'DNF'; }
+  else return;
+  raf = requestAnimationFrame(loop);
+}
+function startInsp() { insp = performance.now(); b8 = b12 = 0; lockScreen(); setState('inspect'); loop(); }
+function cancelInsp() { insp = 0; clearTimeout(holdTO); unlockScreen(); cancelAnimationFrame(raf); setState('idle'); render(); }
+function down() {
+  if (S.mode === 'type') return;
+  if (S.snd) audio();
+  if (state === 'running') return stop();
+  if (state === 'idle' && S.insp) return startInsp();
+  if (state !== 'idle' && state !== 'inspect') return;
+  setState('holding');
+  holdTO = setTimeout(() => { if (state === 'holding') { setState('ready'); buzz(15); } }, S.hold * 1000);
+}
+function up() {
+  if (state === 'ready') start();
+  else if (state === 'holding') abortHold();
+}
+function abortHold() {
+  if (state === 'holding' || state === 'ready') { clearTimeout(holdTO); setState(insp ? 'inspect' : 'idle'); }
+}
+function start() {
+  pend = 0;
+  if (insp) { const e = (performance.now() - insp) / 1000; pend = e > 17 ? -1 : e > 15 ? 2 : 0; }
+  insp = 0; cancelAnimationFrame(raf); lockScreen();
+  setState('running'); t0 = performance.now(); loop();
+}
+function stop() {
+  cancelAnimationFrame(raf); unlockScreen();
+  const ms = performance.now() - t0, prev = bestOf(solves), a5 = avg(5);
+  const s = { t: ms, p: pend === 2 ? 2 : 0, dnf: pend === -1, s: scramble };
+  solves.push(s); save();
+  setState('idle');
+  newScramble(); render();
+  award(s, prev, a5);
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  if (view >= solves.length) view = -1;
+  const last = solves[solves.length - 1];
+  if (state !== 'running' && !insp) timeEl.textContent = last ? fmt(val(last)) : fmt(0);
+  $('#evTag').textContent = evName(S.ev);
+  $('#best').textContent = fmt(bestOf(solves));
+  $('#ao5').textContent = fmt(avg(5));
+  $('#ao12').textContent = fmt(avg(12));
+  $('#count').textContent = solves.length;
+  const list = $('#list'); list.innerHTML = '';
+  if (!solves.length) list.innerHTML = '<li class="empty">No solves yet. Your times will appear here.</li>';
+  for (let i = solves.length - 1; i >= 0; i--) {
+    const s = solves[i], li = document.createElement('li'), btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'row' + (i === view ? ' on' : ''); btn.title = 'Show scramble';
+    btn.innerHTML = '<i>' + (i + 1) + '</i><span>' + fmt(val(s)) + (s.p && !s.dnf ? ' (+2)' : '') + '</span>';
+    btn.onclick = () => { view = i; drawNet(); render(); };
+    li.appendChild(btn); list.appendChild(li);
+  }
+  drawNet();
+  drawTrend();
+}
+function drawTrend() {
+  const el = $('#trend'), pts = solves.slice(-30).map(val).filter(isFinite);
+  if (pts.length < 2) { el.innerHTML = ''; return; }
+  const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
+  const xy = pts.map((v, i) => [(i / (pts.length - 1)) * 290 + 5, 70 - ((v - lo) / span) * 60]);
+  el.innerHTML = `<polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+}
+
+/* ---------- pages (swipe) ---------- */
+const dotBtns = [...document.querySelectorAll('#dots button')];
+function goPage(i) { i = Math.max(-1, Math.min(2, i)); pager.scrollTo({ left: (i + 1) * pager.clientWidth, behavior: 'smooth' }); }
+dotBtns.forEach((b, i) => b.onclick = () => goPage(i - 1));
+pager.addEventListener('scroll', () => {
+  const i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth)) - 1;
+  if (i !== curPage) { curPage = i; dotBtns.forEach((b, j) => b.classList.toggle('on', j === i + 1)); }
+}, { passive: true });
+addEventListener('resize', () => pager.scrollTo({ left: (curPage + 1) * pager.clientWidth, behavior: 'auto' }));
+
+/* ---------- input ---------- */
+const typing = t => t.closest && t.closest('input,select,textarea');
+addEventListener('keydown', e => {
+  if (typing(e.target)) return;
+  if (curPage === 0) {
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) down(); return; }
+    if (e.code === 'Escape' && state === 'inspect') { cancelInsp(); return; }
+    if (state === 'running' && !e.repeat) { e.preventDefault(); stop(); return; }
+  }
+  if (state === 'idle' && !insp) {
+    if (e.code === 'ArrowRight') goPage(curPage + 1);
+    else if (e.code === 'ArrowLeft') goPage(curPage - 1);
+  }
+});
+addEventListener('keyup', e => { if (e.code === 'Space' && curPage === 0 && !typing(e.target)) up(); });
+timer.addEventListener('pointerdown', e => { if (S.mode === 'type') return; if (e.pointerType === 'mouse' && e.button !== 0) return; sx = e.clientX; e.preventDefault(); down(); });
+addEventListener('pointerdown', e => { if (state === 'running' && !timer.contains(e.target)) stop(); });
+addEventListener('touchmove', e => { if (pager.classList.contains('locked')) e.preventDefault(); }, { passive: false });
+addEventListener('pointerup', up);
+addEventListener('pointercancel', () => { if ((state === 'holding' || state === 'ready') && pager.classList.contains('locked')) return; abortHold(); });
+const touchEnded = e => { if (e.touches.length === 0 && (state === 'ready' || state === 'holding') && pager.classList.contains('locked')) up(); };
+addEventListener('touchend', touchEnded, { passive: true });
+addEventListener('touchcancel', touchEnded, { passive: true });
+addEventListener('click', e => { if (e.target.matches && e.target.matches('button')) e.target.blur(); });
+$('#cancelInsp').onclick = () => { if (insp) cancelInsp(); };
+
+/* ---------- buttons ---------- */
+$('#newScr').onclick = () => { if (state === 'idle') newScramble(); };
+$('#cur').onclick = () => { view = -1; render(); };
+$('#plus2').onclick = () => { const s = solves[solves.length - 1]; if (s) { s.p = s.p ? 0 : 2; s.dnf = false; save(); render(); } };
+$('#dnf').onclick = () => { const s = solves[solves.length - 1]; if (s) { s.dnf = !s.dnf; save(); render(); } };
+$('#del').onclick = () => { solves.pop(); save(); render(); };
+let clearTO = 0;
+$('#clear').onclick = e => {
+  const b = e.currentTarget;
+  if (b.dataset.armed) { clearTimeout(clearTO); delete b.dataset.armed; b.textContent = 'Clear all'; solves.length = 0; save(); render(); }
+  else { b.dataset.armed = '1'; b.textContent = 'Tap again to clear'; clearTO = setTimeout(() => { delete b.dataset.armed; b.textContent = 'Clear all'; }, 3000); }
+};
+const evSel = $('#evSel');
+EVENTS.forEach(([id, n]) => { const o = document.createElement('option'); o.value = id; o.textContent = n; evSel.appendChild(o); });
+evSel.value = S.ev;
+evSel.onchange = () => {
+  if (state !== 'idle') { evSel.value = S.ev; return; }
+  S.ev = evSel.value; saveS();
+  solves = SOLVES[S.ev] = SOLVES[S.ev] || [];
+  view = -1; newScramble(); render();
+};
+
+/* ---------- settings ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute('data-tsz', S.tsz || 'm');
+  document.body.classList.toggle('typing', S.mode === 'type');
+  $('#typeBox').hidden = S.mode !== 'type';
+  if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', S.theme);
+}
+document.querySelectorAll('[data-k]').forEach(el => {
+  const k = el.dataset.k;
+  if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k];
+  el.addEventListener('change', () => {
+    if (el.type === 'checkbox') S[k] = el.checked;
+    else if (typeof DEF[k] === 'number') {
+      let v = +el.value;
+      if (k === 'len') { v = Math.min(30, Math.max(10, Math.round(v) || 20)); el.value = v; }
+      if (k === 'goal') { v = Math.min(600, Math.max(1, v || 15)); el.value = v; }
+      S[k] = v;
+    } else S[k] = el.value;
+    saveS(); applyTheme();
+    if (k === 'len' && state === 'idle') newScramble();
+    if (state === 'idle') hintEl.textContent = hints.idle();
+    render();
+  });
+});
+
+/* ---------- XP, coins ---------- */
+const need = l => 50 + l * 25;
+function lvl(xp) { let l = 1; while (xp >= need(l)) { xp -= need(l); l++; } return { l, cur: xp, need: need(l) }; }
+function renderHud() {
+  renderQuests();
+  const v = lvl(G.xp);
+  $('#lv').textContent = 'Level ' + v.l;
+  $('#xpfill').style.width = (v.cur / v.need * 100) + '%';
+  $('#xptxt').textContent = v.cur + ' / ' + v.need + ' XP';
+  $('#coins').textContent = G.coins + ' coins';
+  $('#coins3').textContent = G.coins + ' coins';
+}
+function award(s, prev, a5) {
+  const before = lvl(G.xp).l;
+  let xp = 0, c = 0, pb = false, sub = false;
+  if (s.t >= 1000) {
+    if (s.dnf) xp = 2;
+    else {
+      xp = 10; c = 8;
+      if (val(s) < S.goal * 1000) { xp += 5; c += 10; sub = true; }
+      if (prev !== null && val(s) < prev) { xp += 15; c += 25; pb = true; }
+      else if (a5 !== null && isFinite(a5) && val(s) < a5) { xp += 5; c += 5; }
+    }
+  }
+  const beat = !s.dnf && a5 !== null && isFinite(a5) && val(s) < a5, qmsg = questProgress(s, pb, sub, beat);
+  G.xp += xp; G.coins += c;
+  const after = lvl(G.xp).l, bonus = 50 * (after - before);
+  G.coins += bonus;
+  saveG(); renderHud(); renderShop();
+  let msg = xp ? '+' + xp + ' XP · +' + c + ' coins' : 'Too fast to count';
+  msg += qmsg;
+  if (pb) { msg += ' · New personal best'; timer.classList.add('pb'); }
+  if (sub) { msg += ' · Sub-' + S.goal + '!'; if (!pb) timer.classList.add('sub'); }
+  if (bonus) msg += ' · Level ' + after + '! +' + bonus + ' coins';
+  if (pb || sub) {
+    const kind = pb ? 'pb' : 'sub';
+    if (S.fx) { burst(kind); showBanner(pb ? 'NEW PB!' : 'SUB-' + S.goal + '!', fmt(val(s))); }
+    jingle(kind); buzz(pb ? [60, 40, 60, 40, 140] : [40, 30, 40]);
+  }
+  $('#reward').textContent = msg;
+  if (pb) { say('NEW PB!! 🏆 I knew you could do it!'); hop(); }
+  else if (sub) { say('Sub-' + S.goal + '! Nice one! ⚡'); hop(); }
+  else if (s.dnf) say('Oof, shake it off. Next one!');
+  else if (bonus) { say('Level ' + after + '! You are on fire 🔥'); hop(); }
+  else if (qmsg) { say('Daily quest complete! 🎯'); hop(); }
+}
+
+/* ---------- shop + character ---------- */
+const SKINS = {
+  skin_blue: ['#8EC5FF', '#5B9BE0'], skin_peach: ['#FFD3B0', '#E5A97C'], skin_mint: ['#A8EBC4', '#6FC896'],
+  skin_pink: ['#FFB3D1', '#E884AE'], skin_lav: ['#CDB4FF', '#A184E6'], skin_red: ['#FF9A8F', '#E0675B'], skin_gold: ['#FFE08A', '#E6B93E'], skin_lime: ['#D4F779', '#A6CC45'], skin_teal: ['#7FE3DA', '#46B8AE'], skin_orange: ['#FFB25C', '#E0862A'], skin_grape: ['#B589F0', '#8455C9'], skin_snow: ['#F4F7FB', '#B9C4D6'], skin_choco: ['#C99A74', '#9A6D4A'], skin_rose: ['#FF7FA8', '#D94F7C'], skin_ice: ['#CDEBFF', '#8FC4E8'], skin_slate: ['#A9B4C6', '#737F96'], skin_emerald: ['#5FD99A', '#2BA56A']
+};
+const SHOP = [
+  { k: 'skin', t: 'Colors', items: [
+    { id: 'skin_blue', n: 'Sky', p: 0, c: '#8EC5FF' }, { id: 'skin_peach', n: 'Peach', p: 30, c: '#FFD3B0' },
+    { id: 'skin_mint', n: 'Mint', p: 30, c: '#A8EBC4' }, { id: 'skin_pink', n: 'Bubblegum', p: 40, c: '#FFB3D1' },
+    { id: 'skin_lav', n: 'Lavender', p: 40, c: '#CDB4FF' }, { id: 'skin_red', n: 'Coral', p: 50, c: '#FF9A8F' },
+    { id: 'skin_gold', n: 'Golden', p: 100, c: '#FFE08A' }, { id: 'skin_lime', n: 'Lime', p: 40, c: '#D4F779' }, { id: 'skin_teal', n: 'Teal', p: 40, c: '#7FE3DA' }, { id: 'skin_orange', n: 'Tangerine', p: 50, c: '#FFB25C' }, { id: 'skin_grape', n: 'Grape', p: 60, c: '#B589F0' }, { id: 'skin_snow', n: 'Snow', p: 60, c: '#F4F7FB' }, { id: 'skin_choco', n: 'Cocoa', p: 60, c: '#C99A74' }, { id: 'skin_rose', n: 'Rose', p: 70, c: '#FF7FA8' }, { id: 'skin_ice', n: 'Ice', p: 80, c: '#CDEBFF' }, { id: 'skin_slate', n: 'Slate', p: 80, c: '#A9B4C6' }, { id: 'skin_emerald', n: 'Emerald', p: 120, c: '#5FD99A' } ] },
+  { k: 'hat', t: 'Hats', items: [
+    { id: 'hat_none', n: 'No hat', p: 0, e: '—' }, { id: 'hat_cap', n: 'Red cap', p: 40, e: '🧢' },
+    { id: 'hat_beanie', n: 'Beanie', p: 50, e: '🧶' }, { id: 'hat_wizard', n: 'Wizard hat', p: 100, e: '🧙' },
+    { id: 'hat_crown', n: 'Crown', p: 150, e: '👑' }, { id: 'hat_top', n: 'Top hat', p: 80, e: '🎩' }, { id: 'hat_grad', n: 'Grad cap', p: 90, e: '🎓' }, { id: 'hat_helmet', n: 'Rescue helmet', p: 60, e: '⛑️' }, { id: 'hat_sun', n: 'Sun hat', p: 45, e: '👒' }, { id: 'hat_berry', n: 'Strawberry', p: 55, e: '🍓' }, { id: 'hat_frog', n: 'Frog friend', p: 75, e: '🐸' }, { id: 'hat_flower', n: 'Flower', p: 35, e: '🌸' }, { id: 'hat_star', n: 'Star', p: 65, e: '⭐' }, { id: 'hat_pumpkin', n: 'Pumpkin', p: 70, e: '🎃' }, { id: 'hat_unicorn', n: 'Unicorn', p: 140, e: '🦄' }, { id: 'hat_octo', n: 'Octopus', p: 110, e: '🐙' }, { id: 'hat_cube', n: 'Ice cube', p: 130, e: '🧊' } ] },
+  { k: 'face', t: 'Faces', items: [
+    { id: 'face_smile', n: 'Smile', p: 0, e: '😊' }, { id: 'face_happy', n: 'Happy', p: 20, e: '😆' },
+    { id: 'face_wink', n: 'Wink', p: 30, e: '😉' }, { id: 'face_sleepy', n: 'Sleepy', p: 40, e: '😴' },
+    { id: 'face_cool', n: 'Cool', p: 60, e: '😎' }, { id: 'face_love', n: 'Heart eyes', p: 80, e: '😍' }, { id: 'face_star', n: 'Star struck', p: 100, e: '🤩' }, { id: 'face_wow', n: 'Surprised', p: 45, e: '😮' }, { id: 'face_tongue', n: 'Tongue out', p: 55, e: '😛' } ] },
+  { k: 'acc', t: 'Extras', items: [
+    { id: 'acc_none', n: 'Nothing', p: 0, e: '—' }, { id: 'acc_glasses', n: 'Glasses', p: 30, e: '👓' },
+    { id: 'acc_bowtie', n: 'Bow tie', p: 30, e: '🎀' }, { id: 'acc_scarf', n: 'Scarf', p: 50, e: '🧣' },
+    { id: 'acc_phones', n: 'Headphones', p: 70, e: '🎧' }, { id: 'acc_cape', n: 'Hero cape', p: 90, e: '🦸' },
+    { id: 'acc_medal', n: 'Gold medal', p: 120, e: '🏅' }, { id: 'acc_balloon', n: 'Balloon', p: 30, e: '🎈' }, { id: 'acc_pizza', n: 'Pizza', p: 40, e: '🍕' }, { id: 'acc_boba', n: 'Bubble tea', p: 50, e: '🧋' }, { id: 'acc_dog', n: 'Puppy', p: 150, e: '🐶' }, { id: 'acc_board', n: 'Skateboard', p: 80, e: '🛹' }, { id: 'acc_guitar', n: 'Guitar', p: 100, e: '🎸' }, { id: 'acc_ball', n: 'Football', p: 45, e: '⚽' }, { id: 'acc_puzzle', n: 'Puzzle piece', p: 60, e: '🧩' }, { id: 'acc_trophy', n: 'Trophy', p: 200, e: '🏆' }, { id: 'acc_butterfly', n: 'Butterfly', p: 70, e: '🦋' }, { id: 'acc_cat', n: 'Kitten', p: 150, e: '🐱' }, { id: 'acc_rocket', n: 'Rocket', p: 120, e: '🚀' } ] },
+  { k: 'bg', t: 'Backgrounds', items: [
+    { id: 'classic', n: 'Classic', p: 0, sw: 'linear-gradient(90deg,#E9EEF3 50%,#0F1A2E 50%)' }, { id: 'gold', n: 'Gold rush', p: 150, sw: '#2A2106' }, { id: 'cherry', n: 'Cherry', p: 90, sw: '#2B0710' }, { id: 'slate', n: 'Slate', p: 50, sw: '#1C232E' }, { id: 'lemon', n: 'Lemonade', p: 70, sw: '#FFF6BF' }, { id: 'grape', n: 'Grape soda', p: 80, sw: '#1E0F33' }, { id: 'cloud', n: 'Cloud', p: 60, sw: '#E8ECF4' },
+    { id: 'midnight', n: 'Midnight', p: 40, sw: '#0B1020' }, { id: 'mint', n: 'Mint', p: 60, sw: '#DDF2E8' },
+    { id: 'grid', n: 'Graph paper', p: 80, sw: 'linear-gradient(#cdd9e8 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#cdd9e8 1px,transparent 1px) 0 0/8px 8px,#EAF0F7' },
+    { id: 'sunset', n: 'Sunset', p: 120, sw: 'linear-gradient(160deg,#2A1747,#C4544F)' },
+    { id: 'neon', n: 'Neon', p: 150, sw: 'radial-gradient(circle at 20% 0,#7A2BD9,#090514 70%)' },
+    { id: 'ocean', n: 'Ocean', p: 60, sw: 'linear-gradient(180deg,#BEE6F5,#0B6FA8)' },
+    { id: 'forest', n: 'Forest', p: 70, sw: 'linear-gradient(160deg,#0B1A12,#3C8C5A)' },
+    { id: 'sakura', n: 'Sakura', p: 80, sw: 'linear-gradient(180deg,#FBD7E4,#D1385F)' },
+    { id: 'candy', n: 'Candy', p: 90, sw: 'linear-gradient(135deg,#FFD9D5 25%,#D4E6FF 25% 50%,#D6F5DF 50% 75%,#FFF0C2 75%)' },
+    { id: 'space', n: 'Space', p: 100, sw: 'radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 65%,#fff 50%,transparent 51%),#050816' },
+    { id: 'lava', n: 'Lava', p: 120, sw: 'linear-gradient(160deg,#1B0A07,#C2410C)' },
+    { id: 'aurora', n: 'Aurora', p: 150, sw: 'linear-gradient(160deg,#07161C,#0C3B3A 40%,#3B1F6B)' } ] },
+  { k: 'font', t: 'Fonts', items: [
+    { id: 'barlow', n: 'Barlow', p: 0, f: 'Barlow Condensed' }, { id: 'mono', n: 'Space Mono', p: 50, f: 'Space Mono' },
+    { id: 'orbit', n: 'Orbitron', p: 90, f: 'Orbitron' }, { id: 'fredoka', n: 'Fredoka', p: 60, f: 'Fredoka' }, { id: 'bungee', n: 'Bungee', p: 100, f: 'Bungee' }, { id: 'pixel', n: 'Pixel', p: 120, f: 'Press Start 2P' }, { id: 'script', n: 'Pacifico', p: 90, f: 'Pacifico' } ] }
+];
+const DEFAULT_OF = { skin: 'skin_blue', hat: 'hat_none', face: 'face_smile', acc: 'acc_none', bg: 'classic', font: 'barlow' };
+let shopTab = 'skin';
+function renderShop() {
+  const tabs = $('#shopTabs'); tabs.innerHTML = '';
+  for (const grp of SHOP) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = grp.t;
+    if (grp.k === shopTab) b.className = 'on';
+    b.onclick = () => { shopTab = grp.k; renderShop(); };
+    tabs.appendChild(b);
+  }
+  const grp = SHOP.find(g => g.k === shopTab), box = $('#shopgrid'); box.innerHTML = '';
+  for (const it of grp.items) {
+    const owned = G.owned.includes(it.id), eq = G[grp.k] === it.id;
+    const d = document.createElement('div'); d.className = 'item' + (eq ? ' eq' : '');
+    const sw = document.createElement('div'); sw.className = 'sw';
+    if (it.c) sw.style.background = it.c;
+    else if (it.sw) sw.style.background = it.sw;
+    else if (it.f) { sw.textContent = '1:23.45'; sw.style.fontFamily = '"' + it.f + '",sans-serif'; }
+    else sw.textContent = it.e;
+    const nm = document.createElement('b'); nm.textContent = it.n;
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = eq ? 'Equipped' : owned ? 'Equip' : 'Buy · ' + it.p + ' coins';
+    b.disabled = eq; if (!owned && G.coins < it.p) b.style.opacity = '.6';
+    b.onclick = () => {
+      if (!owned) { if (G.coins < it.p) { const m = $('#shopMsg'); if (m) m.textContent = 'You need ' + (it.p - G.coins) + ' more coins for ' + it.n + '. Solve more to earn them!'; say('Almost! ' + (it.p - G.coins) + ' more coins to go.'); return; } G.coins -= it.p; G.owned.push(it.id); }
+      G[grp.k] = it.id; saveG(); applyLook(); drawChibi(); renderHud(); renderShop();
+      say(pick(['Ooh, I love it! ✨', 'So stylish! 😎', 'Looking good!', 'Thank you!! 💙'])); hop(); { const m = $('#shopMsg'); if (m) m.textContent = it.n + ' equipped. You have ' + G.coins + ' coins left.'; }
+    };
+    d.append(sw, nm, b); box.appendChild(d);
+  }
+}
+function applyLook() {
+  const r = document.documentElement;
+  if (G.bg === 'classic') r.removeAttribute('data-bg'); else r.setAttribute('data-bg', G.bg);
+  if (G.font === 'barlow') r.removeAttribute('data-font'); else r.setAttribute('data-font', G.font);
+}
+function drawChibi() {
+  const [c, dk] = SKINS[G.skin] || SKINS.skin_blue, ink = '#1b2540';
+  let s = '<ellipse cx="100" cy="238" rx="54" ry="7" fill="rgba(0,0,0,.18)"/><g class="bodyg">';
+  if (G.acc === 'acc_cape') s += '<path d="M64 152 L38 224 Q100 240 162 224 L136 152 Z" fill="#D6342C" stroke="#8f1f19" stroke-width="2.5"/>';
+  s += `<rect x="78" y="192" width="16" height="30" rx="7" fill="${dk}"/><rect x="106" y="192" width="16" height="30" rx="7" fill="${dk}"/>`;
+  s += `<ellipse cx="84" cy="224" rx="15" ry="8" fill="${ink}"/><ellipse cx="116" cy="224" rx="15" ry="8" fill="${ink}"/>`;
+  s += `<ellipse cx="60" cy="172" rx="9" ry="17" fill="${c}" stroke="${dk}" stroke-width="2.5" transform="rotate(14 60 172)"/><ellipse cx="140" cy="172" rx="9" ry="17" fill="${c}" stroke="${dk}" stroke-width="2.5" transform="rotate(-14 140 172)"/>`;
+  s += `<rect x="66" y="148" width="68" height="54" rx="16" fill="${c}" stroke="${dk}" stroke-width="2.5"/>`;
+  s += `<rect x="30" y="28" width="140" height="128" rx="52" fill="${c}" stroke="${dk}" stroke-width="3"/>`;
+  s += '<path d="M52 58 Q60 44 78 42" stroke="#fff" stroke-opacity=".65" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  s += '<circle cx="56" cy="118" r="9" fill="#FF8FA3" fill-opacity=".55"/><circle cx="144" cy="118" r="9" fill="#FF8FA3" fill-opacity=".55"/>';
+  const eye = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="${ink}"/><circle cx="${x + 3}" cy="${y - 3}" r="2.8" fill="#fff"/>`;
+  const arc = (x, y) => `<path d="M${x - 10} ${y + 4} Q${x} ${y - 12} ${x + 10} ${y + 4}" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const smile = `<path d="M88 116 Q100 128 112 116" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if (G.face === 'face_happy') s += arc(76, 96) + arc(124, 96) + `<path d="M86 114 Q100 138 114 114 Z" fill="#8B2E3A"/><ellipse cx="100" cy="125" rx="7" ry="4" fill="#FF8FA3"/>`;
+  else if (G.face === 'face_wink') s += eye(76, 96) + arc(124, 96) + smile;
+  else if (G.face === 'face_cool') s += `<rect x="55" y="84" width="40" height="24" rx="9" fill="#111"/><rect x="105" y="84" width="40" height="24" rx="9" fill="#111"/><rect x="93" y="90" width="14" height="6" fill="#111"/><path d="M62 91 L72 91" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M112 91 L122 91" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M90 121 Q104 128 116 114" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  else if (G.face === 'face_sleepy') s += `<path d="M66 98 H86" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><path d="M114 98 H134" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="121" rx="6" ry="5" fill="#8B2E3A"/><text x="142" y="62" font-size="24" font-weight="700" fill="${ink}" font-family="sans-serif">z</text>`;
+  else if (G.face === 'face_love' || G.face === 'face_star') { const ch = G.face === 'face_love' ? ['♥', '#E5383B'] : ['★', '#F5B301']; for (const x of [76, 124]) s += `<text x="${x}" y="108" font-size="34" text-anchor="middle" fill="${ch[1]}">${ch[0]}</text>`; s += smile; }
+  else if (G.face === 'face_wow') s += eye(76, 96) + eye(124, 96) + `<ellipse cx="100" cy="124" rx="9" ry="11" fill="#8B2E3A"/>`;
+  else if (G.face === 'face_tongue') s += eye(76, 96) + arc(124, 96) + `<path d="M96 122 Q104 142 114 120 Z" fill="#FF6F91"/>` + smile;
+  else s += eye(76, 96) + eye(124, 96) + smile;
+  if (G.hat === 'hat_cap') s += '<path d="M44 62 Q100 -10 156 62 Z" fill="#D6342C" stroke="#8f1f19" stroke-width="3" stroke-linejoin="round"/><path d="M110 58 Q150 52 180 68 Q150 78 110 68 Z" fill="#a8261f" stroke="#8f1f19" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="14" r="5" fill="#8f1f19"/>';
+  else if (G.hat === 'hat_beanie') s += '<path d="M40 62 Q42 12 100 10 Q158 12 160 62 Z" fill="#35D07F" stroke="#1d8a55" stroke-width="3"/><rect x="38" y="52" width="124" height="18" rx="9" fill="#1d8a55"/><circle cx="100" cy="6" r="12" fill="#fff" stroke="#bbb" stroke-width="2"/>';
+  else if (G.hat === 'hat_crown') s += '<path d="M56 56 L50 12 L76 32 L100 4 L124 32 L150 12 L144 56 Z" fill="#FFD54A" stroke="#B7791F" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="34" r="6" fill="#D6342C"/><circle cx="62" cy="44" r="4" fill="#2563D6"/><circle cx="138" cy="44" r="4" fill="#2563D6"/>';
+  else if (G.hat === 'hat_wizard') s += '<path d="M48 58 L104 -24 L152 58 Z" fill="#6B4FD8" stroke="#4b36a8" stroke-width="3" stroke-linejoin="round"/><ellipse cx="100" cy="58" rx="64" ry="11" fill="#4b36a8"/><circle cx="108" cy="22" r="6" fill="#FFD54A"/><circle cx="92" cy="40" r="3.5" fill="#FFD54A"/>';
+  if (G.acc === 'acc_glasses') s += `<g fill="rgba(255,255,255,.28)" stroke="${ink}" stroke-width="4"><circle cx="76" cy="96" r="17"/><circle cx="124" cy="96" r="17"/></g><path d="M93 96 H107" stroke="${ink}" stroke-width="4"/>`;
+  else if (G.acc === 'acc_bowtie') s += '<path d="M100 154 L76 140 L76 168 Z" fill="#D6342C" stroke="#8f1f19" stroke-width="2" stroke-linejoin="round"/><path d="M100 154 L124 140 L124 168 Z" fill="#D6342C" stroke="#8f1f19" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="154" r="7" fill="#8f1f19"/>';
+  else if (G.acc === 'acc_scarf') s += '<rect x="62" y="146" width="76" height="16" rx="8" fill="#F28C1F" stroke="#b5640e" stroke-width="2.5"/><rect x="112" y="154" width="15" height="38" rx="7" fill="#F28C1F" stroke="#b5640e" stroke-width="2.5"/>';
+  else if (G.acc === 'acc_phones') s += '<path d="M34 94 Q34 20 100 20 Q166 20 166 94" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round"/><rect x="22" y="82" width="20" height="40" rx="9" fill="#e53935" stroke="#222" stroke-width="3"/><rect x="158" y="82" width="20" height="40" rx="9" fill="#e53935" stroke="#222" stroke-width="3"/>';
+  else if (G.acc === 'acc_medal') s += '<path d="M90 148 L100 176 L110 148" fill="none" stroke="#D6342C" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="182" r="10" fill="#FFD54A" stroke="#B7791F" stroke-width="3"/>';
+  const extra = SHOP.flatMap(g => g.items), worn = id => (extra.find(i => i.id === id) || {}).e;
+  const drawn = ['hat_none', 'hat_cap', 'hat_beanie', 'hat_wizard', 'hat_crown', 'acc_none', 'acc_glasses', 'acc_bowtie', 'acc_scarf', 'acc_phones', 'acc_cape', 'acc_medal'];
+  if (!drawn.includes(G.hat) && worn(G.hat)) s += `<text x="100" y="46" font-size="60" text-anchor="middle">${worn(G.hat)}</text>`;
+  if (!drawn.includes(G.acc) && worn(G.acc)) s += `<text x="164" y="200" font-size="46" text-anchor="middle">${worn(G.acc)}</text>`;
+  s += '</g>';
+  $('#chibi').innerHTML = s;
+}
+const say = t => { $('#bubble').textContent = t; };
+function hop() { const c = $('#chibi'); c.classList.remove('hop'); void c.getBoundingClientRect(); c.classList.add('hop'); }
+
+/* ---------- Cubie: offline cubing bot ---------- */
+const PLLS = {
+  Aa: ["x R' U R' D2 R U' R' D2 R2 x'", 'Corner 3-cycle, edges already solved.'],
+  Ab: ["x R2 D2 R U R' D2 R U' R x'", 'Corner 3-cycle the other way (reverse of Aa), edges solved.'],
+  E: ["x' R U' R' D R U R' D' R U R' D R U' R' D' x", 'Swaps two pairs of corners and two pairs of edges.'],
+  F: ["R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", 'Swaps two corners and two edges.'],
+  Ga: ["R2 U R' U R' U' R U' R2 U' D R' U R D'", 'Corner 3-cycle plus edge 3-cycle.'],
+  Gb: ["R' U' R U D' R2 U R' U R U' R U' R2 D", 'Corner 3-cycle plus edge 3-cycle.'],
+  Gc: ["R2 U' R U' R U R' U R2 U D' R U' R' D", 'Corner 3-cycle plus edge 3-cycle.'],
+  Gd: ["R U R' U' D R2 U' R U' R' U R' U R2 D'", 'Corner 3-cycle plus edge 3-cycle.'],
+  H: ["M2 U M2 U2 M2 U M2", 'Swaps opposite edges in two pairs. Corners are solved.'],
+  Ja: ["x R2 F R F' R U2 r' U r U2 x'", 'Swaps two corners and two edges.'],
+  Jb: ["R U R' F' R U R' U' R' F R2 U' R'", 'Swaps two corners and two edges.'],
+  Na: ["R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", 'Swaps two corners and two edges.'],
+  Nb: ["R' U R U' R' F' U' F R U R' F R' F' R U' R", 'Swaps two corners and two edges.'],
+  Ra: ["R U' R' U' R U R D R' U' R D' R' U2 R'", 'Swaps two corners and two edges.'],
+  Rb: ["R' U2 R U2 R' F R U R' U' R' F' R2", 'Swaps two corners and two edges.'],
+  T: ["R U R' U' R' F R2 U' R' U' R U R' F'", 'Swaps two corners and two edges.'],
+  Ua: ["R U' R U R U R U' R' U' R2", 'Edge 3-cycle, corners solved.'],
+  Ub: ["R2 U R U R' U' R' U' R' U R'", 'Edge 3-cycle the other way (reverse of Ua), corners solved.'],
+  V: ["R' U R' U' y R' F' R2 U' R' U R' F R F", 'Swaps two corners and two edges.'],
+  Y: ["F R U' R' U' R U R' F' R U R' U' R' F R F'", 'Swaps two corners and two edges.'],
+  Z: ["M' U M2 U M2 U M' U2 M2", 'Swaps two pairs of adjacent edges. Corners are solved.']
+};
+const PLL_GROUP = { a: ['Aa', 'Ab'], g: ['Ga', 'Gb', 'Gc', 'Gd'], j: ['Ja', 'Jb'], n: ['Na', 'Nb'], r: ['Ra', 'Rb'], u: ['Ua', 'Ub'] };
+const PLL_LOWER = {}; Object.keys(PLLS).forEach(n => PLL_LOWER[n.toLowerCase()] = n);
+const AUF = '\n(You may need a U turn at the end to line up the top layer.)';
+const OLLS = [
+  { keys: ['anti sune', 'antisune'], t: 'Anti-Sune', a: "R U2 R' U' R U' R'", n: 'Cross done, one corner oriented. Hold the cube with white on the bottom and turn U until the oriented corner is at the back-right, then do this. It is the reverse of Sune.' },
+  { keys: ['double sune', 'h case', 'h oll'], t: 'H case (double Sune)', a: "R U R' U R U' R' U R U2 R'", n: 'Cross done, no corner oriented. The two left corners face left and the two right corners face right.' },
+  { keys: ['pi case', 'pi oll'], t: 'Pi case', a: "R U2 R2 U' R2 U' R2 U2 R", n: 'Cross done, no corner oriented. Two corners on one side face that side (headlights); the other two face front and back.' },
+  { keys: ['u case', 'u oll'], t: 'U case', a: "R2 D R' U2 R D' R' U2 R'", n: 'Cross done, two corners oriented at the back. The two front corners both face front (headlights on the front).' },
+  { keys: ['t case', 't oll'], t: 'T case', a: "r U R' U' r' F R F'", n: 'Cross done, two oriented corners side by side on the right. The two left corners face front and back.' },
+  { keys: ['l case', 'l oll'], t: 'L case', a: "F R' F' r U R U' r'", n: 'Cross done, two oriented corners diagonal to each other (back-left and front-right).' },
+  { keys: ['sune'], t: 'Sune', a: "R U R' U R U2 R'", n: 'Cross done, one corner oriented. Hold the cube with white on the bottom and turn U until the oriented corner is at the front-left, then do this.' }
+];
+const F2L_TEXT = "F2L (First Two Layers) means building a corner and its edge together as a pair, then inserting the pair into its slot, 4 times.\n\nBasic moves you will use all the time:\n• Insert a built pair into the front-right slot: R U R' (or R U' R')\n• Insert into the front-left slot: F' U' F (or F' U F)\n• A common split-pair case: U R U' R'\n• The 'sexy move' trigger: R U R' U'  (repeat it to flip and move pieces)\n\nTips: look for the pair while finishing the previous one, solve the pair to the slot, avoid rotating the cube, and learn the cases by understanding them first, then by memorising.";
+const OLL_TEXT = "OLL (Orient Last Layer) makes the whole top face one colour. Use 2-look OLL:\n\nStep 1, make the top cross:\n• Dot: F R U R' U' F' then f R U R' U' f'\n• L-shape: f R U R' U' f'\n• Line: F R U R' U' F'\n\nStep 2, orient the corners (7 cases):\n• Sune: R U R' U R U2 R'\n• Anti-Sune: R U2 R' U' R U' R'\n• H: R U R' U R U' R' U R U2 R'\n• Pi: R U2 R2 U' R2 U' R2 U2 R\n• U: R2 D R' U2 R D' R' U2 R'\n• T: r U R' U' r' F R F'\n• L: F R' F' r U R U' r'\n\nAsk me for any of them by name, like 'Sune'. Full OLL has 57 cases.";
+const PLL_TEXT = "PLL (Permute Last Layer) is the last step, with 21 cases. The easy way in is 2-look PLL:\n\nStep 1, solve the corners: A perm (Aa), or T perm if two corners need swapping.\nStep 2, solve the edges: U perm (Ua/Ub), H perm or Z perm.\n\nThen learn the rest: J, T, R, Y, F, V, N, G and E perms. Ask me for any of them by name, like 'T perm', 'Ua perm' or 'Y perm'.";
+
+function norm(s) { return ' ' + s.toLowerCase().replace(/['’]/g, '').replace(/-/g, ' ').replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ') + ' '; }
+function has(q, key) {
+  const k = norm(key).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^a-z0-9+])' + k + '(s|es)?($|[^a-z0-9+])').test(q);
+}
+function algAnswer(q) {
+  const m = q.match(/(?:^|\s)(aa|ab|ga|gb|gc|gd|ja|jb|na|nb|ra|rb|ua|ub|[a-z])\s*perm(?:utation)?s?(?=\s)/);
+  if (m) {
+    const l = m[1], names = PLL_LOWER[l] ? [PLL_LOWER[l]] : PLL_GROUP[l];
+    if (names) return names.map(n => n + ' perm (PLL)\n' + PLLS[n][0] + '\n' + PLLS[n][1]).join('\n\n') + AUF;
+  }
+  for (const o of OLLS) if (o.keys.some(k => has(q, k))) return o.t + ' (OLL)\n' + o.a + '\n' + o.n;
+  if (has(q, 'f2l') || has(q, 'first two layers')) return F2L_TEXT;
+  if (has(q, 'oll') || has(q, 'orient last layer')) return OLL_TEXT;
+  if (has(q, 'pll') || has(q, 'perm') || has(q, 'permute last layer')) return PLL_TEXT;
+  return null;
+}
+KB.push({ k: ['best 2x2', '2x2 cube', 'cube for 2x2', 'best 4x4', '4x4 cube', 'cube for 4x4', 'best 5x5', '5x5 cube', 'cube for 5x5', 'best pyraminx', 'pyraminx cube', 'best skewb', 'skewb cube', 'best megaminx', 'megaminx cube'],
+  a: "Cube lines change fast, so check recent reviews, but good starting points: 2x2 and 3x3 models from GAN and MoYu are reliable; for 4x4 and 5x5 the YJ MGC and MoYu WeiLong or AoSu lines are popular; for Pyraminx, Skewb and Megaminx the QiYi, MoYu and GAN versions are well liked. Magnetic and stickerless is the safe choice for every puzzle." });
+function botAnswer(raw) {
+  const q = norm(raw);
+  const alg = algAnswer(q);
+  if (alg) return alg;
+  let best = null, score = 0;
+  for (const e of KB) for (const k of e.k) if (has(q, k) && k.length > score) { score = k.length; best = e; }
+  if (best) return best.a;
+  return "Hmm, I'm not sure about that one yet! Try asking about cube recommendations, lube and tuning, finger tricks, lookahead, F2L, OLL, PLL (like 'T perm'), other puzzles, blindfolded, or how to get faster.";
+}
+function addMsg(who, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text;
+  const c = $('#chat'); c.appendChild(d); c.scrollTop = c.scrollHeight;
+}
+function ask(text) {
+  text = (text || '').trim(); if (!text) return;
+  addMsg('me', text);
+  const a = botAnswer(text);
+  setTimeout(() => { addMsg('bot', a); say(pick(['Ooh, good question!', 'Got it! 🧊', 'Cubing time!', 'Here you go!'])); hop(); }, 350);
+}
+$('#askForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#askIn'); ask(i.value); i.value = ''; });
+['Best cube for fast turning', 'T perm', 'Sune', 'How do I get sub-15?', 'F2L tips', 'Finger tricks', 'How to lube my cube'].forEach(t => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => ask(t); $('#chips').appendChild(b);
+});
+addMsg('bot', "Hi! I'm Cubie 🧊 Ask me about cubes, lube, F2L, OLL, PLL, finger tricks or how to get faster. I work fully offline!");
+
+/* ---------- effects, sound, phone helpers ---------- */
+let AC = null, b8 = 0, b12 = 0, wl = null, parts = [];
+function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; }
+function tone(f, t, d, type = 'sine', g = .15) {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), v = a.createGain(), s = a.currentTime + t;
+  o.type = type; o.frequency.value = f;
+  v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(g, s + .01); v.gain.exponentialRampToValueAtTime(.0001, s + d);
+  o.connect(v); v.connect(a.destination); o.start(s); o.stop(s + d + .05);
+}
+function jingle(k) { if (!S.snd) return; (k === 'pb' ? [523, 659, 784, 1047, 1319] : [660, 880, 1100]).forEach((f, i) => tone(f, i * .09, .28, 'triangle')); }
+function inspBeeps(e) {
+  if (!S.snd || !S.beep) return;
+  if (e >= 8 && !b8) { b8 = 1; tone(880, 0, .15, 'square', .06); }
+  if (e >= 12 && !b12) { b12 = 1; tone(880, 0, .15, 'square', .06); tone(880, .22, .15, 'square', .06); }
+}
+function buzz(p) { if (S.vib && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
+async function lockScreen() { try { if (S.wake && navigator.wakeLock && !wl) wl = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function unlockScreen() { try { wl && wl.release(); } catch (e) {} wl = null; }
+const fxc = $('#fx'), fx = fxc.getContext('2d');
+function sizeFx() { const d = devicePixelRatio || 1; fxc.width = innerWidth * d; fxc.height = innerHeight * d; fx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', sizeFx); sizeFx();
+function burst(kind) {
+  const pb = kind === 'pb', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cols = pb ? ['#FFD54A', '#FFB300', '#FFF3B0', '#FF8F00', '#ffffff'] : ['#35D07F', '#6EA2F5', '#FF5A4E', '#F6C453', '#ffffff'];
+  const W = innerWidth, H = innerHeight, n = Math.round((pb ? 190 : 90) / (calm ? 4 : 1)), was = parts.length;
+  for (let i = 0; i < n; i++) {
+    const c = pb ? i % 3 : 2; let x, y, a, v;
+    if (c === 0) { x = 0; y = H; a = -Math.PI / 2 + .45 + (Math.random() - .5) * .5; }
+    else if (c === 1) { x = W; y = H; a = -Math.PI / 2 - .45 + (Math.random() - .5) * .5; }
+    else { x = W / 2; y = H * .4; a = Math.random() * Math.PI * 2; }
+    v = c === 2 ? 3 + Math.random() * 8 : Math.sqrt(.35 * H) * (.7 + Math.random() * .5);
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, c: cols[i % cols.length], l: 0 });
+  }
+  if (!was) fxLoop();
+}
+function fxLoop() {
+  fx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.y < innerHeight + 30 && p.l < 240);
+  for (const p of parts) {
+    p.vx *= .99; p.vy = p.vy * .99 + .25; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l++;
+    fx.save(); fx.translate(p.x, p.y); fx.rotate(p.r); fx.globalAlpha = Math.min(1, (240 - p.l) / 40);
+    fx.fillStyle = p.c; fx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); fx.restore();
+  }
+  if (parts.length) requestAnimationFrame(fxLoop);
+}
+function showBanner(t, sub) {
+  const b = $('#banner'); b.textContent = t;
+  const s = document.createElement('small'); s.textContent = sub; b.appendChild(s);
+  b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+}
+timer.addEventListener('contextmenu', e => e.preventDefault());
+async function saveText(name, text) {
+  try { if (window.claude && claude.use) { const dl = await claude.use('downloads'); if (dl) { await dl.save({ filename: name, data: text }); return; } } } catch (e) {}
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); } catch (e) {}
+}
+$('#exp').onclick = () => {
+  const rows = ['#,time_s,penalty_s,dnf,scramble', ...solves.map((s, i) => [i + 1, (s.t / 1000).toFixed(3), s.p, s.dnf ? 1 : 0, s.s].join(','))];
+  saveText('cube-solves-' + S.ev + '.csv', rows.join(String.fromCharCode(10)));
+};
+$('#bkExp').onclick = () => saveText('cube-timer-backup.json', JSON.stringify({ app: 'cube-timer', v: 1, at: Date.now(), solves: SOLVES, settings: S, game: G }));
+$('#bkImp').onclick = () => $('#impFile').click();
+$('#impFile').onchange = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { importBackup(JSON.parse(r.result)); } catch (err) { setSyncState('That file is not a Cube Timer backup'); } e.target.value = ''; };
+  r.readAsText(f);
+};
+function importBackup(o) {
+  if (!o || o.app !== 'cube-timer' || typeof o.solves !== 'object' || !o.solves) throw new Error('bad file');
+  if (state !== 'idle' || insp) return;
+  const clean = l => (Array.isArray(l) ? l : []).map(s => ({ t: +s.t || 0, p: +s.p || 0, dnf: !!s.dnf, s: typeof s.s === 'string' ? s.s : '' }));
+  EVENTS.forEach(e => { if (o.solves[e[0]]) SOLVES[e[0]] = clean(o.solves[e[0]]); });
+  if (o.settings && typeof o.settings === 'object') S = Object.assign({}, DEF, o.settings);
+  if (o.game && typeof o.game === 'object') { G = Object.assign({}, G, o.game); if (!Array.isArray(G.owned)) G.owned = ['classic', 'barlow']; }
+  try { localStorage.setItem('cubetimer.solvesByEvent', JSON.stringify(SOLVES)); localStorage.setItem('cubetimer.settings', JSON.stringify(S)); localStorage.setItem('cubetimer.game', JSON.stringify(G)); } catch (e) {}
+  ['game', 'settings', ...EVENTS.map(e => 'solves_' + e[0])].forEach(markDirty);
+  refreshAll(); setSyncState('Backup file restored'); say('Backup restored! Welcome back 💙');
+}
+
+/* ---------- typing mode ---------- */
+function parseTyped(v) {
+  v = v.trim().replace(',', '.'); if (!v) return null;
+  let ms;
+  if (/^\d+:\d{1,2}(\.\d+)?$/.test(v)) { const [m, s] = v.split(':'); if (+s >= 60) return null; ms = (+m * 60 + +s) * 1000; }
+  else if (/^(\d+\.\d*|\.\d+)$/.test(v)) ms = +v * 1000;
+  else if (/^\d{1,7}$/.test(v)) {
+    const n = parseInt(v, 10), cs = n % 100, sec = Math.floor(n / 100) % 100, min = Math.floor(n / 10000);
+    if (sec >= 60) return null;
+    ms = (min * 60 + sec) * 1000 + cs * 10;
+  } else return null;
+  if (!isFinite(ms) || ms < 10 || ms >= 3600000) return null;
+  return Math.round(ms);
+}
+function addTyped() {
+  const inp = $('#typeIn'), ms = parseTyped(inp.value);
+  if (ms === null) { $('#reward').textContent = 'Type a time like 1234 or 12.34 or 1:05.20'; return; }
+  const prev = bestOf(solves), a5 = avg(5);
+  const s = { t: ms, p: 0, dnf: false, s: scramble };
+  solves.push(s); save();
+  timer.classList.remove('pb', 'sub'); void timer.offsetWidth;
+  newScramble(); render(); award(s, prev, a5);
+  inp.value = ''; inp.focus();
+}
+$('#typeAdd').onclick = addTyped;
+$('#typeIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addTyped(); } });
+
+/* ---------- keep everything saved ---------- */
+function flushAll() { syncNow(); }
+addEventListener('pagehide', flushAll);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+/* ---------- account backup (survives closing the app, works across devices) ---------- */
+var syncDB = null, syncBase = '', syncOff = false, syncTimer = 0, syncDirty = {}, syncBusy = false, syncFails = 0;
+function tsMap() { try { return JSON.parse(localStorage.getItem('cubetimer.ts') || '{}'); } catch (e) { return {}; } }
+function setTs(name, v) { try { const m = tsMap(); m[name] = v; localStorage.setItem('cubetimer.ts', JSON.stringify(m)); } catch (e) {} }
+function setSyncState(t) { const el = document.getElementById('syncState'); if (el) el.textContent = t; }
+function markDirty(name) {
+  try {
+    setTs(name, Date.now()); syncDirty[name] = 1;
+    if (syncDB && !syncOff) { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); }
+  } catch (e) {}
+}
+function syncPayload(name) {
+  const ts = tsMap()[name] || Date.now();
+  if (name === 'game') return { v: G, updatedAt: ts };
+  if (name === 'settings') return { v: S, updatedAt: ts };
+  const list = (SOLVES[name.slice(7)] || []).slice(-5000), n = list.length;
+  return { list: list.map((s, i) => i >= n - 300 ? s : { t: s.t, p: s.p, dnf: s.dnf }), updatedAt: ts };
+}
+async function syncNow() {
+  if (!syncDB || syncOff || syncBusy) return;
+  const names = Object.keys(syncDirty); if (!names.length) return;
+  syncBusy = true; setSyncState('Saving…');
+  try {
+    for (const n of names) {
+      delete syncDirty[n];
+      const p = syncPayload(n);
+      try { await syncDB.doc(syncBase + n).set(p); setTs(n, p.updatedAt); }
+      catch (e) { syncDirty[n] = 1; throw e; }
+    }
+    syncFails = 0; setSyncState('Backed up ' + clock());
+  } catch (e) {
+    syncFails++;
+    if (syncFails >= 3 || (e && e.code === 'invalid_argument')) { syncOff = true; setSyncState('This device only (backup unavailable)'); }
+    else setSyncState('Backup failed (' + ((e && e.code) || 'error') + '), will retry');
+  }
+  syncBusy = false;
+  if (!syncOff && Object.keys(syncDirty).length) { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 5000); }
+}
+function hasLocal(n) {
+  if (n === 'game') return G.xp > 0 || G.coins > 0 || G.owned.length > 6;
+  if (n === 'settings') return false;
+  return (SOLVES[n.slice(7)] || []).length > 0;
+}
+function applyRemote(n, r) {
+  try {
+    if (n === 'game' && r.v) { G = Object.assign({}, G, r.v); if (!Array.isArray(G.owned)) G.owned = ['classic', 'barlow']; localStorage.setItem('cubetimer.game', JSON.stringify(G)); }
+    else if (n === 'settings' && r.v) { S = Object.assign({}, DEF, r.v); localStorage.setItem('cubetimer.settings', JSON.stringify(S)); }
+    else if (n.startsWith('solves_') && Array.isArray(r.list)) {
+      SOLVES[n.slice(7)] = r.list.map(s => ({ t: +s.t || 0, p: +s.p || 0, dnf: !!s.dnf, s: typeof s.s === 'string' ? s.s : '' }));
+      localStorage.setItem('cubetimer.solvesByEvent', JSON.stringify(SOLVES));
+    } else return false;
+    setTs(n, r.updatedAt || Date.now());
+    return true;
+  } catch (e) { return false; }
+}
+function refreshAll() {
+  for (const k in DEFAULT_OF) if (!G.owned.includes(G[k])) G[k] = DEFAULT_OF[k];
+  if (!EVENTS.some(e => e[0] === S.ev)) S.ev = '333';
+  solves = SOLVES[S.ev] = SOLVES[S.ev] || [];
+  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k]; });
+  evSel.value = S.ev; view = -1;
+  applyLook(); applyTheme(); renderHud(); renderShop(); drawChibi(); newScramble(); hintEl.textContent = hints.idle(); render();
+}
+async function syncInit(attempt) {
+  attempt = attempt || 0;
+  try {
+    if (!window.claude || !claude.use) { setSyncState('This device only'); return; }
+    const user = await claude.use('user'), db = await claude.use('db');
+    if (!user || !db) { setSyncState('This device only (sign in to back up)'); return; }
+    const id = await user.id();
+    if (!id) { setSyncState('This device only (sign in to back up)'); return; }
+    const base = 'data/users/' + id + '/', names = ['game', 'settings', ...EVENTS.map(e => 'solves_' + e[0])], remote = {};
+    for (const n of names) {
+      const snap = await db.doc(base + n).get();
+      remote[n] = snap && snap.exists ? snap.data() : null;
+    }
+    while (state !== 'idle' || insp) await new Promise(r => setTimeout(r, 500));
+    const ts = tsMap(); let applied = false;
+    for (const n of names) {
+      const r = remote[n], lt = ts[n] || 0;
+      if (r && (r.updatedAt || 0) > lt) { if (applyRemote(n, r)) applied = true; }
+      else if (!r ? (lt > 0 || hasLocal(n)) : lt > (r.updatedAt || 0)) syncDirty[n] = 1;
+    }
+    syncBase = base; syncDB = db; syncOff = false; syncFails = 0;
+    if (applied) refreshAll();
+    setSyncState(Object.keys(syncDirty).length ? 'Saving\u2026' : 'Backed up to your account');
+    syncNow();
+  } catch (e) {
+    if (attempt < 2) { setSyncState('Reconnecting\u2026'); await new Promise(r => setTimeout(r, 4000)); return syncInit(attempt + 1); }
+    setSyncState('Backup unavailable (' + ((e && e.code) || 'error') + ')');
+  }
+}
+document.getElementById('syncBtn').onclick = () => {
+  if (!syncDB) { setSyncState('Connecting\u2026'); syncInit().then(finishInit, finishInit); return; }
+  syncOff = false; syncFails = 0;
+  ['game', 'settings', ...EVENTS.map(e => 'solves_' + e[0])].forEach(markDirty);
+  syncNow();
+};
+
+function clock() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+async function autoBackup() {
+  if (!syncDB || syncOff || syncBusy || state !== 'idle' || insp) return;
+  try {
+    const names = ['game', 'settings', 'solves_' + S.ev], ts = tsMap(); let applied = false;
+    for (const n of names) {
+      const snap = await syncDB.doc(syncBase + n).get(), r = snap && snap.exists ? snap.data() : null, lt = ts[n] || 0;
+      if (state !== 'idle' || insp) return;
+      if (r && (r.updatedAt || 0) > lt && !syncDirty[n]) { if (applyRemote(n, r)) applied = true; }
+      else if (!r ? (lt > 0 || hasLocal(n)) : lt > (r.updatedAt || 0)) syncDirty[n] = 1;
+    }
+    if (applied) refreshAll();
+    if (Object.keys(syncDirty).length) await syncNow(); else setSyncState('Backed up ' + clock());
+  } catch (e) {}
+}
+setInterval(autoBackup, 30000);
+
+/* ---------- daily quests ---------- */
+var syncReady = false;
+const QPOOL = {
+  easy: [{ id: 'solves5', t: 'Do 5 solves', goal: 5, coins: 15, ev: 'solve' }],
+  mid: [{ id: 'sub1', t: 'Get a sub-goal solve', goal: 1, coins: 20, ev: 'sub' }, { id: 'beat', t: 'Beat your average of 5', goal: 1, coins: 20, ev: 'beat' },
+        { id: 'events2', t: 'Solve in 2 different events', goal: 2, coins: 25, ev: 'event' }, { id: 'solves10', t: 'Do 10 solves', goal: 10, coins: 25, ev: 'solve' }],
+  hard: [{ id: 'pb', t: 'Set a new PB', goal: 1, coins: 40, ev: 'pb' }, { id: 'sub3', t: 'Get 3 sub-goal solves', goal: 3, coins: 40, ev: 'sub' },
+         { id: 'solves20', t: 'Do 20 solves', goal: 20, coins: 45, ev: 'solve' }]
+};
+function dayKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function ensureQuests() {
+  if (!syncReady) return false;
+  const day = dayKey();
+  if (G.quests && G.quests.day === day && Array.isArray(G.quests.list)) return false;
+  let h = 7; for (let i = 0; i < day.length; i++) h = (h * 31 + day.charCodeAt(i)) >>> 0;
+  const pickq = (arr, n) => arr[(h >>> n) % arr.length];
+  G.quests = { day, bonus: false, list: [pickq(QPOOL.easy, 0), pickq(QPOOL.mid, 3), pickq(QPOOL.hard, 6)].map(q => ({ id: q.id, t: q.t, goal: q.goal, coins: q.coins, ev: q.ev, prog: 0, done: false, evs: [] })) };
+  saveG(); return true;
+}
+function questProgress(s, pb, sub, beat) {
+  ensureQuests();
+  if (!G.quests || G.quests.day !== dayKey() || s.dnf || s.t < 1000) return '';
+  let gained = 0;
+  for (const q of G.quests.list) {
+    if (q.done) continue;
+    if (q.ev === 'solve') q.prog++;
+    else if (q.ev === 'sub' && sub) q.prog++;
+    else if (q.ev === 'pb' && pb) q.prog++;
+    else if (q.ev === 'beat' && beat) q.prog++;
+    else if (q.ev === 'event' && !q.evs.includes(S.ev)) { q.evs.push(S.ev); q.prog = q.evs.length; }
+    if (q.prog >= q.goal) { q.done = true; q.prog = q.goal; gained += q.coins; }
+  }
+  if (!G.quests.bonus && G.quests.list.every(q => q.done)) { G.quests.bonus = true; gained += 30; }
+  if (gained) G.coins += gained;
+  return gained ? ' · Quest complete! +' + gained + ' coins' : '';
+}
+function renderQuests() {
+  const el = document.getElementById('questList'); if (!el) return;
+  const q = G.quests; el.innerHTML = '';
+  if (!q || !Array.isArray(q.list)) { el.textContent = 'Today\u2019s quests will appear in a moment.'; return; }
+  q.list.forEach(x => {
+    const d = document.createElement('div'); d.className = 'quest' + (x.done ? ' done' : '');
+    const r = document.createElement('div'); r.className = 'qrow';
+    const t = document.createElement('b'); t.textContent = (x.done ? '\u2713 ' : '') + x.t;
+    const c = document.createElement('span'); c.className = 'cap'; c.textContent = x.done ? 'Done' : x.prog + '/' + x.goal + ' \u00b7 +' + x.coins + ' coins';
+    r.append(t, c);
+    const bar = document.createElement('div'); bar.className = 'qbar'; const i = document.createElement('i'); i.style.width = (Math.min(1, x.prog / x.goal) * 100) + '%'; bar.appendChild(i);
+    d.append(r, bar); el.appendChild(d);
+  });
+  document.getElementById('questNote').textContent = q.bonus ? 'All quests done today! Bonus +30 coins earned.' : 'Finish all 3 for a +30 coin bonus. New quests every day.';
+}
+setInterval(() => { if (ensureQuests()) { renderQuests(); renderHud(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ensureQuests()) { renderQuests(); renderHud(); } });
+
+/* ---------- runs once, after the account copy has been loaded ---------- */
+function finishInit() {
+  syncReady = true; ensureQuests();
+  if (!G.gift) { G.gift = 1; G.coins += 100; saveG(); say('Welcome gift: 100 coins for the shop!'); }
+  renderHud(); renderShop();
+}
+
+/* ---------- init ---------- */
+for (const k in DEFAULT_OF) if (!G.owned.includes(G[k])) G[k] = DEFAULT_OF[k];
+applyLook(); applyTheme(); renderHud(); renderShop(); drawChibi(); newScramble(); setState('idle'); render();
+say('Hi! Swipe left or right between the pages. Ask me anything about cubing!');
+syncInit().then(finishInit, finishInit);
+</script>
+<script>(()=>{const f=document.getElementById('school'),r=document.documentElement;
+const paint=()=>{const d=f.contentDocument;if(!d||!d.body)return;const c=getComputedStyle(r),to=d.documentElement.style;
+for(const [a,b] of [['--bg','--bg'],['--card','--surface'],['--ink','--ink'],['--dim','--muted'],['--line','--line']])to.setProperty(a,c.getPropertyValue(b));
+const dark=c.getPropertyValue('--ink').trim().slice(1,3).toLowerCase()>'99';to.colorScheme=f.style.colorScheme=dark?'dark':'light';};
+f.onload=paint;new MutationObserver(paint).observe(r,{attributes:true});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+f.srcdoc=new TextDecoder().decode(Uint8Array.from(atob("PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PHRpdGxlPkN1YmUgQWxnb3JpdGhtIFNjaG9vbDwvdGl0bGU+CjxtZXRhIG5hbWU9ImNsYXVkZTpzZWFyY2giIGNvbnRlbnQ9IkEgc3BlZWRjdWJpbmcgYWxnb3JpdGhtIHRyYWluZXIuIExlYXJuIHRoZSBiZWdpbm5lciBtZXRob2QsIEYyTCwgT0xMLCBQTEwgYW5kIDJ4MiBPcnRlZ2Egd2l0aCBjYXNlIGRpYWdyYW1zLCBtYXJrIGNhc2VzIGxlYXJuZWQgYW5kIGRyaWxsIHJhbmRvbSBvbmVzLiI+CjxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0iaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1SdWJpazp3Z2h0QDMwMDs1MDA7NzAwJmRpc3BsYXk9c3dhcCI+CjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xLHZpZXdwb3J0LWZpdD1jb3ZlciI+CjxzdHlsZT4KOnJvb3R7LS1iZzojMjIyMTI2Oy0tY2FyZDojMjUyNDI5Oy0taW5rOiNmMWYwZjU7LS1kaW06I2E5YTdiMTstLWxpbmU6IzM0MzMzYTstLWFjYzojNGEzZmUwO2NvbG9yLXNjaGVtZTpkYXJrO2JveC1zaXppbmc6Ym9yZGVyLWJveDtwYWRkaW5nLXRvcDplbnYoc2FmZS1hcmVhLWluc2V0LXRvcCwwcHgpO3BhZGRpbmctYm90dG9tOmVudihzYWZlLWFyZWEtaW5zZXQtYm90dG9tLDBweCl9Cip7Ym94LXNpemluZzpib3JkZXItYm94fVtoaWRkZW5de2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9Ym9keXttYXJnaW46MCBhdXRvO2JhY2tncm91bmQ6dmFyKC0tYmcpO2NvbG9yOnZhcigtLWluayk7Zm9udDozMDAgMTZweC8xLjYgUnViaWssc3lzdGVtLXVpLHNhbnMtc2VyaWY7cGFkZGluZzowIDE4cHggMzJweDttYXgtd2lkdGg6NjQwcHh9CmJ1dHRvbixpbnB1dHtmb250OmluaGVyaXQ7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEycHg7cGFkZGluZzo5cHggMTZweDtiYWNrZ3JvdW5kOnZhcigtLWNhcmQpO2NvbG9yOnZhcigtLWluayk7Y3Vyc29yOnBvaW50ZXJ9CmhlYWRlcntkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47cGFkZGluZzoxMHB4IDB9aGVhZGVyIGJ1dHRvbntib3JkZXI6MDtiYWNrZ3JvdW5kOm5vbmU7Zm9udC13ZWlnaHQ6NzAwfQpuYXZ7cG9zaXRpb246Zml4ZWQ7aW5zZXQ6NjRweCAwIDA7YmFja2dyb3VuZDp2YXIoLS1iZyk7ei1pbmRleDo1O3BhZGRpbmc6MjRweDtvdmVyZmxvdzphdXRvfW5hdiBidXR0b257ZGlzcGxheTpibG9jaztib3JkZXI6MDtiYWNrZ3JvdW5kOm5vbmU7Zm9udC13ZWlnaHQ6NzAwO2ZvbnQtc2l6ZToxLjNyZW19Cmgxe2ZvbnQtc2l6ZTpjbGFtcCgyLjJyZW0sMTB2dywzcmVtKTt0ZXh0LWFsaWduOmNlbnRlcjttYXJnaW46MjhweCAwIDIwcHg7bGluZS1oZWlnaHQ6MS4yfWgxIGVte2ZvbnQtc3R5bGU6bm9ybWFsO2NvbG9yOiM1YjUwZjB9I3Byb2d7dGV4dC1hbGlnbjpjZW50ZXJ9aW5wdXR7d2lkdGg6MTAwJX0KI2hvbWUsI2xpc3R7ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtnYXA6MThweH0KLnBpbGxze2Rpc3BsYXk6ZmxleDtnYXA6NnB4O292ZXJmbG93LXg6YXV0bztmbGV4Om5vbmV9LnBpbGxzIGJ1dHRvbntib3JkZXI6MDtmb250LXdlaWdodDo1MDA7Zm9udC1zaXplOi44NXJlbTt3aGl0ZS1zcGFjZTpub3dyYXB9LnBpbGxzIC5vbntiYWNrZ3JvdW5kOnZhcigtLWFjYyl9Ci50aWxlLC5je2Rpc3BsYXk6ZmxleDtnYXA6MThweDthbGlnbi1pdGVtczpjZW50ZXI7dGV4dC1hbGlnbjpsZWZ0O2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czoxNHB4O3BhZGRpbmc6MThweDtiYWNrZ3JvdW5kOnZhcigtLWNhcmQpO2N1cnNvcjpwb2ludGVyfQoudGlsZSBzdmcsLmlje3dpZHRoOjQ2cHg7ZmxleDpub25lO2ZvbnQtc2l6ZTozNnB4O3RleHQtYWxpZ246Y2VudGVyfS50aWxlPnNwYW57ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtnYXA6NHB4fS50aWxlIGJ7Zm9udC13ZWlnaHQ6NzAwO2ZvbnQtc2l6ZToxLjFyZW19LnRpbGUgc3BhbiBzcGFue2NvbG9yOnZhcigtLWRpbSl9CnNtYWxse2NvbG9yOnZhcigtLWRpbSk7Zm9udC13ZWlnaHQ6NTAwfXNtYWxsLkV7Y29sb3I6IzJmZDM2Yn1zbWFsbC5Je2NvbG9yOiNlMGMwMzR9c21hbGwuQXtjb2xvcjojZmY2YjZifXNtYWxsLkFueXtjb2xvcjp2YXIoLS1kaW0pfQouYyBzdmd7d2lkdGg6ODBweDtmbGV4Om5vbmV9LmMgc3ZnLmN1YmV7d2lkdGg6NTJweH0uYyBkaXZ7bWluLXdpZHRoOjB9LmFsZ3tmb250LXdlaWdodDo1MDA7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX0uZHtjb2xvcjp2YXIoLS1kaW0pfQojZHJpbGx7dGV4dC1hbGlnbjpjZW50ZXI7YmFja2dyb3VuZDp2YXIoLS1jYXJkKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTRweDtwYWRkaW5nOjE2cHg7bWFyZ2luLXRvcDoxOHB4fSNkcmlsbCBzdmd7d2lkdGg6MTkwcHh9Cjwvc3R5bGU+PHN0eWxlPmh0bWw6cm9vdCxodG1sIGJvZHl7YmFja2dyb3VuZDp0cmFuc3BhcmVudH0ucGlsbHMgLm9ue2NvbG9yOiNmZmZ9aDEgZW17Y29sb3I6aW5oZXJpdH08L3N0eWxlPgo8c2NyaXB0PnRyeXt3aW5kb3cuY2xhdWRlPXdpbmRvdy5jbGF1ZGV8fHBhcmVudC5jbGF1ZGV9Y2F0Y2goZSl7fQooKCk9PntsZXQgeCx5LG9rO2FkZEV2ZW50TGlzdGVuZXIoJ3RvdWNoc3RhcnQnLGU9Pntjb25zdCBwPWUudG91Y2hlc1swXTt4PXAuY2xpZW50WDt5PXAuY2xpZW50WTtvaz1lLnRvdWNoZXMubGVuZ3RoPT09MSYmIWUudGFyZ2V0LmNsb3Nlc3QoJ2lucHV0LHZpZGVvLC5waWxscycpfSx7cGFzc2l2ZTp0cnVlfSk7CmFkZEV2ZW50TGlzdGVuZXIoJ3RvdWNoZW5kJyxlPT57Y29uc3QgcD1lLmNoYW5nZWRUb3VjaGVzWzBdLGR4PXAuY2xpZW50WC14O2lmKG9rJiZkeDwtNjAmJi1keD4xLjUqTWF0aC5hYnMocC5jbGllbnRZLXkpKXBhcmVudC5wb3N0TWVzc2FnZSgndGltZXInLCcqJyl9LHtwYXNzaXZlOnRydWV9KX0pKCk8L3NjcmlwdD48L2hlYWQ+PGJvZHk+CjxoZWFkZXI+PHNwYW4+PGJ1dHRvbiBpZD0iYmsiIGhpZGRlbj7igLkgQmFjazwvYnV0dG9uPjxidXR0b24gaWQ9ImhiIiBhcmlhLWxhYmVsPSJIb21lIj5DdWJlIFNjaG9vbDwvYnV0dG9uPjwvc3Bhbj48YnV0dG9uIGlkPSJtYiIgYXJpYS1sYWJlbD0iTWVudSI+4piwPC9idXR0b24+PC9oZWFkZXI+CjxuYXYgaWQ9InRhYnMiIGhpZGRlbj48L25hdj4KPHAgaWQ9InhwIj48L3A+CjxoMSBpZD0idGl0bGUiPjwvaDE+PHAgaWQ9InByb2ciIGNsYXNzPSJkIj48L3A+CjxkaXYgaWQ9ImhvbWUiPjwvZGl2Pgo8aW5wdXQgaWQ9InEiIHBsYWNlaG9sZGVyPSJTZWFyY2ggbmFtZSwgbnVtYmVyIG9yIG1vdmVzIiBhcmlhLWxhYmVsPSJTZWFyY2giPgo8cD48YnV0dG9uIGlkPSJwYiI+UHJhY3RpY2UgcmFuZG9tIGNhc2U8L2J1dHRvbj48L3A+CjxkaXYgaWQ9ImNvYWNoIiBoaWRkZW4+CjxwPkZpbG0gb25lIHNvbHZlIHdpdGggeW91ciBoYW5kcyBhbmQgY3ViZSBmaWxsaW5nIHRoZSBzY3JlZW4sIGNhbWVyYSBzdGlsbC4gUGxheSBpdCBhbmQgdGFwIGVhY2ggYnV0dG9uIHRoZSBtb21lbnQgdGhhdCBzdGVwIGVuZHMuPC9wPgo8aW5wdXQgdHlwZT0iZmlsZSIgaWQ9InZmIiBhY2NlcHQ9InZpZGVvLyoiIGFyaWEtbGFiZWw9IkNob29zZSBzb2x2ZSB2aWRlbyI+Cjx2aWRlbyBpZD0idiIgY29udHJvbHMgcGxheXNpbmxpbmUgbXV0ZWQgc3R5bGU9IndpZHRoOjEwMCU7bWF4LWhlaWdodDo1NXZoIj48L3ZpZGVvPgo8cCBzdHlsZT0iZGlzcGxheTpmbGV4O2ZsZXgtd3JhcDp3cmFwO2dhcDo2cHgiIGlkPSJtYXJrcyI+PC9wPgo8cD48YnV0dG9uIGlkPSJnbyI+RmluZCBteSBtaXN0YWtlczwvYnV0dG9uPjwvcD48ZGl2IGlkPSJvdXQiIHN0eWxlPSJ3aGl0ZS1zcGFjZTpwcmUtd3JhcCI+PC9kaXY+PC9kaXY+CjxkaXYgaWQ9ImRyaWxsIiBoaWRkZW4+PC9kaXY+PGRpdiBpZD0ibGlzdCI+PC9kaXY+CjxzY3JpcHQ+Ci8vIGN1YmUgZW5naW5lOiBzdGlja2VycyBhcyBbcG9zaXRpb24sIG5vcm1hbCwgY29sb3VyXQpjb25zdCBWPVtbMCwxLDBdLFswLC0xLDBdLFsxLDAsMF0sWy0xLDAsMF0sWzAsMCwxXSxbMCwwLC0xXV0sQ09MPVsnI2ZmZDUwMCcsJyNmNWY1ZjUnLCcjZmY3YTAwJywnI2QwMTQyYycsJyMwMDliNDgnLCcjMDA0NmFkJ107CmZ1bmN0aW9uIHNvbHZlZCgpe2NvbnN0IHM9W107Vi5mb3JFYWNoKChuLGYpPT57Y29uc3QgYT1uLmZpbmRJbmRleCh4PT54KSxvPVswLDEsMl0uZmlsdGVyKGk9PmkhPWEpO2Zvcihjb25zdCBpIG9mWy0xLDAsMV0pZm9yKGNvbnN0IGogb2ZbLTEsMCwxXSl7Y29uc3QgcD1bMCwwLDBdO3BbYV09blthXTtwW29bMF1dPWk7cFtvWzFdXT1qO3MucHVzaCh7cCxuOm4uc2xpY2UoKSxjOmZ9KX19KTtyZXR1cm4gc30KY29uc3QgTT17VTpbMCxbMV1dLEQ6WzEsWzFdXSxSOlsyLFsxXV0sTDpbMyxbMV1dLEY6WzQsWzFdXSxCOls1LFsxXV0sTTpbMyxbMF1dLEU6WzEsWzBdXSxTOls0LFswXV0seDpbMixbMSwwLC0xXV0seTpbMCxbMSwwLC0xXV0sejpbNCxbMSwwLC0xXV19Owpmb3IoY29uc3QgayBvZidVRFJMRkInKU1bay50b0xvd2VyQ2FzZSgpXT1NW2srJ3cnXT1bTVtrXVswXSxbMSwwXV07CmNvbnN0IGRvdD0oYSxiKT0+YVswXSpiWzBdK2FbMV0qYlsxXSthWzJdKmJbMl07CmZ1bmN0aW9uIHJvdCh2LGEpe2NvbnN0IGQ9ZG90KGEsdiksYz1bYVsxXSp2WzJdLWFbMl0qdlsxXSxhWzJdKnZbMF0tYVswXSp2WzJdLGFbMF0qdlsxXS1hWzFdKnZbMF1dO3JldHVybiBhLm1hcCgoeCxpKT0+eCpkLWNbaV0pfQpjb25zdCBwYXJzZT1zPT4ocy5tYXRjaCgvW1VEUkxGQnVkcmxmYk1FU3h5el13PzI/Jz8vZyl8fFtdKS5tYXAodD0+e2NvbnN0IG09dC5tYXRjaCgvXigudz8pKDI/KSgnPykkLyk7cmV0dXJuW21bMV0sbVsyXT8yOm1bM10/MzoxXX0pOwpmdW5jdGlvbiBydW4ocyxtb3Zlcyl7Zm9yKGNvbnN0W2ssbl1vZiBtb3Zlcyl7Y29uc3RbZixsXT1NW2tdLGE9VltmXTtmb3IobGV0IGk9MDtpPG47aSsrKWZvcihjb25zdCB0IG9mIHMpaWYobC5pbmNsdWRlcyhkb3QoYSx0LnApKSl7dC5wPXJvdCh0LnAsYSk7dC5uPXJvdCh0Lm4sYSl9fXJldHVybiBzfQpmdW5jdGlvbiBzdGF0ZShhbGcpe2NvbnN0IHM9cnVuKHNvbHZlZCgpLHBhcnNlKGFsZykucmV2ZXJzZSgpLm1hcCgoW2ssbl0pPT5bayw0LW5dKSk7Ci8vIHJlbmFtZSBjb2xvdXJzIHNvIHRoZSBjZW50cmVzIG1hdGNoIHRoZSB3YXkgeW91IGhvbGQgdGhlIGN1YmUgYmVmb3JlIHN0YXJ0aW5nCmNvbnN0IG1hcD1bXTtmb3IoY29uc3QgdCBvZiBzKWlmKHQucC5maWx0ZXIoeD0+eCkubGVuZ3RoPT0xKW1hcFt0LmNdPVYuZmluZEluZGV4KHY9PnYuam9pbigpPT10Lm4uam9pbigpKTtmb3IoY29uc3QgdCBvZiBzKXQuYz1tYXBbdC5jXTsKY29uc3QgeXA9bmV3IFNldChzLmZpbHRlcih0PT50LmM9PTApLm1hcCh0PT50LnAuam9pbigpKSk7Zm9yKGNvbnN0IHQgb2Ygcyl0LmxsPXlwLmhhcyh0LnAuam9pbigpKTtyZXR1cm4gc30KZnVuY3Rpb24gc3ZnKGFsZyx0eXBlKXtjb25zdCBzPXN0YXRlKGFsZyk7bGV0IGg9Jyc7CmNvbnN0IHBvbHk9KHB0cyxmKT0+aCs9YDxwb2x5Z29uIHBvaW50cz0iJHtwdHN9IiBmaWxsPSIke2Z9IiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+YDsKaWYodHlwZT09J2YybCcpe2NvbnN0IFA9KHgseSx6KT0+YCR7NTArKHgteikqMjZ9LCR7NTArKHgreikqMTUteSozMH1gOwpmb3IoY29uc3QgdCBvZiBzKXtjb25zdCBhPXQubi5maW5kSW5kZXgoeD0+eCk7aWYodC5uW2FdPDApY29udGludWU7Y29uc3Qgbz1bMCwxLDJdLmZpbHRlcihpPT5pIT1hKSxxPVtbLTEsLTFdLFsxLC0xXSxbMSwxXSxbLTEsMV1dLm1hcChkPT57Y29uc3Qgdj10LnAubWFwKHg9PngqMi8zKTt2W2FdPXQublthXTt2W29bMF1dKz1kWzBdLzM7dltvWzFdXSs9ZFsxXS8zO3JldHVybiBQKC4uLnYpfSk7CmNvbnN0IGdyYXk9cy5zb21lKHU9PnUuYz09MCYmdS5wLmpvaW4oKT09dC5wLmpvaW4oKSk7cG9seShxLmpvaW4oJyAnKSxncmF5PycjNzc3JzpDT0xbdC5jXSl9CnJldHVybmA8c3ZnIHZpZXdCb3g9Ii01IC0xMyAxMTAgMTI2Ij4ke2h9PC9zdmc+YH0KY29uc3QgdHdvPXR5cGU9PScyeDInOwpmb3IoY29uc3QgdCBvZiBzKXtjb25zdFt4LHksel09dC5wO2lmKHkhPTF8fCh0d28mJigheHx8IXopKSljb250aW51ZTtjb25zdCBnPXR3bz92PT52Ki41OnY9PnYsWD01MCtnKHgpKjIyLFo9NTArZyh6KSoyMixbYSwsY109dC5uOwpjb25zdCBjb2w9dHlwZT09J29sbCc/KHQuYz09MD9DT0xbMF06JyM3NzcnKTpDT0xbdC5jXTsKY29uc3QgUj0oeCx5LHcsaDIpPT5wb2x5KGAke3h9LCR7eX0gJHt4K3d9LCR7eX0gJHt4K3d9LCR7eStoMn0gJHt4fSwke3kraDJ9YCxjb2wpOwppZih0Lm5bMV0pUihYLTExLFotMTEsMjIsMjIpO2Vsc2UgaWYoYSlSKGE+MD8odHdvPzczOjg0KToodHdvPzE5OjgpLFotMTAsOCwyMCk7ZWxzZSBSKFgtMTAsYz4wPyh0d28/NzM6ODQpOih0d28/MTk6OCksMjAsOCl9CnJldHVybmA8c3ZnIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4ke2h9PC9zdmc+YH0KY29uc3QgTD10PT50LnRyaW0oKS5zcGxpdCgnXG4nKS5tYXAocj0+ci5zcGxpdCgnfCcpKTsKLy8gW25hbWUsIGFsZywgbm90ZV0KY29uc3QgRD17CidCZWdpbm5lcic6W0woYAoxLiBXaGl0ZSBjcm9zc3xGIFIgRHxNYWtlIGEgZGFpc3kgYXJvdW5kIHllbGxvdywgbWF0Y2ggZWFjaCBzaWRlIGNvbG91ciwgdHVybiB0aGF0IGZhY2UgdHdpY2UuIEYgUiBEIGlzIG9ubHkgYW4gZXhhbXBsZS4KMi4gV2hpdGUgY29ybmVyc3xSIFUgUicgVSd8UHV0IHRoZSBjb3JuZXIgYWJvdmUgaXRzIHNsb3QgYW5kIHJlcGVhdCB1bnRpbCBpdCBkcm9wcyBpbiBjb3JyZWN0bHkuCjMuIE1pZGRsZSBlZGdlIHRvIHRoZSByaWdodHxVIFIgVScgUicgVScgRicgVSBGfE1hdGNoIHRoZSBlZGdlIHdpdGggaXRzIGZyb250IGNlbnRyZSBmaXJzdC4KMy4gTWlkZGxlIGVkZ2UgdG8gdGhlIGxlZnR8VScgTCcgVSBMIFUgRiBVJyBGJ3xNaXJyb3Igb2YgdGhlIHJpZ2h0IGluc2VydC4KNC4gWWVsbG93IGNyb3NzfEYgUiBVIFInIFUnIEYnfERvdCwgdGhlbiBMIHNoYXBlIChiYWNrLWxlZnQpLCB0aGVuIGxpbmUgKGhvcml6b250YWwpLgo1LiBNYXRjaCBjcm9zcyBlZGdlc3xSIFUgUicgVSBSIFUyIFInfEtlZXAgbWF0Y2hlZCBlZGdlcyBhdCB0aGUgYmFjayBhbmQgcmlnaHQuIFJlcGVhdCBhcyBuZWVkZWQuCjYuIFBsYWNlIHllbGxvdyBjb3JuZXJzfFUgUiBVJyBMJyBVIFInIFUnIEx8S2VlcCBhIGNvcnJlY3QgY29ybmVyIGZyb250LXJpZ2h0Lgo3LiBUd2lzdCB5ZWxsb3cgY29ybmVyc3xSJyBEJyBSIER8UmVwZWF0IHVudGlsIHllbGxvdyBpcyB1cCwgdGhlbiB0dXJuIG9ubHkgVSB0byB0aGUgbmV4dCBjb3JuZXIuYCksJyddLAonMi1Mb29rJzpbTChgCkVkZ2VzOiBsaW5lfEYgUiBVIFInIFUnIEYnfApFZGdlczogTCBzaGFwZXxmIFIgVSBSJyBVJyBmJ3wKRWRnZXM6IGRvdHxGIFIgVSBSJyBVJyBGJyBmIFIgVSBSJyBVJyBmJ3wKU3VuZXxSIFUgUicgVSBSIFUyIFInfApBbnRpLVN1bmV8UiBVMiBSJyBVJyBSIFUnIFInfApIfFIgVSBSJyBVIFIgVScgUicgVSBSIFUyIFInfApQaXxSIFUyIFIyIFUnIFIyIFUnIFIyIFUyIFJ8CkhlYWRsaWdodHN8UjIgRCBSJyBVMiBSIEQnIFInIFUyIFInfApUfHIgVSBSJyBVJyByJyBGIFIgRid8CkJvd3RpZXxGJyByIFUgUicgVScgcicgRiBSfApDb3JuZXJzOiBUIHBlcm18UiBVIFInIFUnIFInIEYgUjIgVScgUicgVScgUiBVIFInIEYnfEFkamFjZW50IHN3YXAKQ29ybmVyczogWSBwZXJtfEYgUiBVJyBSJyBVJyBSIFUgUicgRicgUiBVIFInIFUnIFInIEYgUiBGJ3xEaWFnb25hbCBzd2FwCkVkZ2VzOiBVYXxSIFUnIFIgVSBSIFUgUiBVJyBSJyBVJyBSMnwKRWRnZXM6IFVifFIyIFUgUiBVIFInIFUnIFInIFUnIFInIFUgUid8CkVkZ2VzOiBIfE0yIFUgTTIgVTIgTTIgVSBNMnwKRWRnZXM6IFp8TScgVSBNMiBVIE0yIFUgTScgVTIgTTJ8YCksJ29sbCddLAonRjJMJzpbYFUgUiBVJyBSJ3x5IFUnIEwnIFUgTHxGJyBVJyBGfFIgVSBSJ3xVJyBSIFUgUicgVTIgUiBVJyBSJ3xkIFInIFUnIFIgVTIgUicgVSBSfFUnIFIgVTIgUicgVTIgUiBVJyBSJ3xkIFInIFUyIFIgVTIgUicgVSBSfFUnIFIgVScgUicgVSBGJyBVJyBGfFUnIFIgVSBSJyBVIFIgVSBSJ3xVJyBSIFUyIFInIFUgRicgVScgRnxSIFUnIFInIFUgUiBVJyBSJyBVMiBSIFUnIFInfHknIFUgUicgVSBSIFUnIFInIFUnIFJ8VScgUiBVJyBSJyBVIFIgVSBSJ3xSIFUgUicgVTIgUiBVJyBSJyBVIFIgVScgUid8UiBVJyBSJyBVMiBGJyBVJyBGfFIgVTIgUicgVScgUiBVIFInfHknIFInIFUyIFIgVSBSJyBVJyBSfFUgUiBVMiBSJyBVIFIgVScgUid8eScgVScgUicgVTIgUiBVJyBSJyBVIFJ8VTIgUiBVIFInIFUgUiBVJyBSJ3xyIFUnIHInIFUyIHIgVSByJ3xVIFIgVScgUicgVScgUiBVJyBSJyBVIFIgVScgUid8RiBVIFIgVScgUicgRicgUiBVJyBSJ3xSJyBGIFIgRicgUiBVIFInfFUgUiBVJyBSJyBVJyBGJyBVIEZ8UiBVJyBSJyBVIFIgVScgUid8UiBVIFInIFUnIEYgUicgRicgUnxSJyBGIFIgRicgVSBSIFUnIFInfFIgVSBSJyBVJyBSIFUgUid8VScgUicgRiBSIEYnIFIgVScgUid8VSBSIFUnIFInIFUgUiBVJyBSJyBVIFIgVScgUid8VScgUiBVJyBSJyBVMiBSIFUnIFInfFUgUiBVIFInIFUyIFIgVSBSJ3xVJyBSIFUgUicgVSBGJyBVJyBGfFUgRicgVScgRiBVJyBSIFUgUid8UiBVIFInfFIgVScgUicgVScgUiBVIFInIFUyIFIgVScgUid8UiBVJyBSJyBVIFIgVTIgUicgVSBSIFUnIFInfFIgVScgUicgZCBSJyBVJyBSIFUnIFInIFUnIFJ8UiBVJyBSJyByIFUnIHInIFUyIHIgVSByJ2Auc3BsaXQoJ3wnKS5tYXAoKGEsaSk9PlsnRjJMICcrKGkrMSksYSwnJ10pLCdmMmwnXSwKJ09MTCc6W2BSIFUyIFIyIEYgUiBGJyBVMiBSJyBGIFIgRid8RiBSIFUgUicgVScgRicgZiBSIFUgUicgVScgZid8ZiBSIFUgUicgVScgZicgVScgRiBSIFUgUicgVScgRid8ZiBSIFUgUicgVScgZicgVSBGIFIgVSBSJyBVJyBGJ3xyJyBVMiBSIFUgUicgVSByfHIgVTIgUicgVScgUiBVJyByJ3xyIFUgUicgVSBSIFUyIHInfHInIFUnIFIgVScgUicgVTIgcnxSIFUgUicgVScgUicgRiBSMiBVIFInIFUnIEYnfFIgVSBSJyBVIFInIEYgUiBGJyBSIFUyIFInfHIgVSBSJyBVIFInIEYgUiBGJyBSIFUyIHInfE0nIFInIFUnIFIgVScgUicgVTIgUiBVJyBNfEYgVSBSIFUnIFIyIEYnIFIgVSBSIFUnIFInfFInIEYgUiBVIFInIEYnIFIgRiBVJyBGJ3xyJyBVJyByIFInIFUnIFIgVSByJyBVIHJ8ciBVIHInIFIgVSBSJyBVJyByIFUnIHInfFIgVSBSJyBVIFInIEYgUiBGJyBVMiBSJyBGIFIgRid8ciBVIFInIFUgUiBVMiByMiBVJyBSIFUnIFInIFUyIHJ8cicgUiBVIFIgVSBSJyBVJyBNJyBSJyBGIFIgRid8ciBVIFInIFUnIE0yIFUgUiBVJyBSJyBVJyBNJ3xSIFUyIFInIFUnIFIgVSBSJyBVJyBSIFUnIFInfFIgVTIgUjIgVScgUjIgVScgUjIgVTIgUnxSMiBEJyBSIFUyIFInIEQgUiBVMiBSfHIgVSBSJyBVJyByJyBGIFIgRid8RicgciBVIFInIFUnIHInIEYgUnxSIFUyIFInIFUnIFIgVScgUid8UiBVIFInIFUgUiBVMiBSJ3xyIFUgUicgVScgTSBVIFIgVScgUid8UiBVIFInIFUnIFIgVScgUicgRicgVScgRiBSIFUgUid8RiBSJyBGIFIyIFUnIFInIFUnIFIgVSBSJyBGMnxSJyBVJyBGIFUgUiBVJyBSJyBGJyBSfEwgVSBGJyBVJyBMJyBVIEwgRiBMJ3xSIFUgUicgVScgUicgRiBSIEYnfFIgVSBSMiBVJyBSJyBGIFIgVSBSIFUnIEYnfFIgVTIgUjIgRiBSIEYnIFIgVTIgUid8TCcgVScgTCBVJyBMJyBVIEwgVSBMIEYnIEwnIEZ8RiBSIFUnIFInIFUnIFIgVSBSJyBGJ3xSIFUgUicgVSBSIFUnIFInIFUnIFInIEYgUiBGJ3xMIEYnIEwnIFUnIEwgVSBGIFUnIEwnfFInIEYgUiBVIFInIFUnIEYnIFUgUnxSIFUgUicgVSBSIFUyIFInIEYgUiBVIFInIFUnIEYnfFInIFUnIFIgVScgUicgVTIgUiBGIFIgVSBSJyBVJyBGJ3xGJyBVJyBMJyBVIEwgRnxGIFUgUiBVJyBSJyBGJ3xGIFIgVSBSJyBVJyBGJ3xSJyBVJyBSJyBGIFIgRicgVSBSfFInIFUnIFInIEYgUiBGJyBSJyBGIFIgRicgVSBSfEYgUiBVIFInIFUnIFIgVSBSJyBVJyBGJ3xyIFUnIHIyIFUgcjIgVSByMiBVJyByfHInIFUgcjIgVScgcjIgVScgcjIgVSByJ3xGIFUgUiBVJyBSJyBVIFIgVScgUicgRid8UiBVIFInIFUgUiBVJyBCIFUnIEInIFInfHInIFUnIFIgVScgUicgVSBSIFUnIFInIFUyIHJ8ciBVIFInIFUgUiBVJyBSJyBVIFIgVTIgcid8UiBVMiBSMiBVJyBSIFUnIFInIFUyIEYgUiBGJ3xyIFUgcicgVSBSIFUnIFInIFUgUiBVJyBSJyByIFUnIHInfFIgVSBSJyBVJyBNJyBVIFIgVScgcidgLnNwbGl0KCd8JykubWFwKChhLGkpPT5bJ09MTCAnKyhpKzEpLGEsJyddKSwnb2xsJ10sCidQTEwnOltMKGAKQWF8eCBSJyBVIFInIEQyIFIgVScgUicgRDIgUjIgeCd8CkFifHggUjIgRDIgUiBVIFInIEQyIFIgVScgUiB4J3wKRXx4JyBSIFUnIFInIEQgUiBVIFInIEQnIFIgVSBSJyBEIFIgVScgUicgRCcgeHwKRnxSJyBVJyBGJyBSIFUgUicgVScgUicgRiBSMiBVJyBSJyBVJyBSIFUgUicgVSBSfApHYXxSMiBVIFInIFUgUicgVScgUiBVJyBSMiBVJyBEIFInIFUgUiBEJ3wKR2J8UicgVScgUiBVIEQnIFIyIFUgUicgVSBSIFUnIFIgVScgUjIgRHwKR2N8UjIgVScgUiBVJyBSIFUgUicgVSBSMiBVIEQnIFIgVScgUicgRHwKR2R8UiBVIFInIFUnIEQgUjIgVScgUiBVJyBSJyBVIFInIFUgUjIgRCd8Ckh8TTIgVSBNMiBVMiBNMiBVIE0yfApKYXx4IFIyIEYgUiBGJyBSIFUyIHInIFUgciBVMiB4J3wKSmJ8UiBVIFInIEYnIFIgVSBSJyBVJyBSJyBGIFIyIFUnIFInfApOYXxSIFUgUicgVSBSIFUgUicgRicgUiBVIFInIFUnIFInIEYgUjIgVScgUicgVTIgUiBVJyBSJ3wKTmJ8UicgVSBSIFUnIFInIEYnIFUnIEYgUiBVIFInIEYgUicgRicgUiBVJyBSfApSYXxSIFUnIFInIFUnIFIgVSBSIEQgUicgVScgUiBEJyBSJyBVMiBSJ3wKUmJ8UicgVTIgUiBVMiBSJyBGIFIgVSBSJyBVJyBSJyBGJyBSMnwKVHxSIFUgUicgVScgUicgRiBSMiBVJyBSJyBVJyBSIFUgUicgRid8ClVhfFIgVScgUiBVIFIgVSBSIFUnIFInIFUnIFIyfApVYnxSMiBVIFIgVSBSJyBVJyBSJyBVJyBSJyBVIFInfApWfFInIFUgUicgVScgeSBSJyBGJyBSMiBVJyBSJyBVIFInIEYgUiBGfApZfEYgUiBVJyBSJyBVJyBSIFUgUicgRicgUiBVIFInIFUnIFInIEYgUiBGJ3wKWnxNJyBVIE0yIFUgTTIgVSBNJyBVMiBNMnxgKSwncGxsJ10sCicyeDInOltMKGAKU3VuZXxSIFUgUicgVSBSIFUyIFInfFN0ZXAgMjogb3JpZW50IHRoZSB0b3AKQW50aS1TdW5lfFIgVTIgUicgVScgUiBVJyBSJ3wKSHxSMiBVMiBSJyBVMiBSMnwKUGl8UiBVMiBSMiBVJyBSMiBVJyBSMiBVMiBSfApVfEYgUiBVIFInIFUnIEYnfApUfFIgVSBSJyBVJyBSJyBGIFIgRid8Ckx8RiBSJyBGJyBSIFUgUiBVJyBSJ3wKUEJMOiBhZGphY2VudHxSIFUgUicgVScgUicgRiBSMiBVJyBSJyBVJyBSIFUgUicgRid8U3RlcCAzOiBzd2FwIGNvcm5lcnMKUEJMOiBkaWFnb25hbHxGIFIgVScgUicgVScgUiBVIFInIEYnIFIgVSBSJyBVJyBSJyBGIFIgRid8YCksJzJ4MiddfTsKLy8gQWxnb3JpdGhtcyByZXBvcnRlZCBmb3IgWWloZW5nIFdhbmcgKHJlY29uc3RydWN0aW9ucyBhbmQgZmFuIHdyaXRlLXVwcykKY29uc3QgWVc9eyJPTEwgMjkiOiJSIFUgUicgVScgUicgRiBSIEYnIFIgVSBSJyBVJyBNJyBVIFIgVScgciciLCJPTEwgMzQiOiJSIFUgUicgVScgUicgRiBSIEYnIFUgUiBVIFInIFUgUiBVMiBSJyIsIkFiIjoieCBSMiBEMiBSIFUgUicgRDIgUiBVJyBSIHgnIiwiRSI6IngnIFIgVScgUicgRCBSIFUgUicgRCcgUiBVIFInIEQgUiBVJyBSJyBEJyB4IiwiRiI6IlInIFUnIEYnIFIgVSBSJyBVJyBSJyBGIFIyIFUnIFInIFUnIFIgVSBSJyBVIFIiLCJHYiI6IlInIFUnIFIgVSBEJyBSMiBVIFInIFUgUiBVJyBSIFUnIFIyIEQiLCJHYyI6IlIyIEYyIFIgVTIgUiBVMiBSJyBGIFIgVSBSJyBVJyBSJyBGIFIyIiwiTmIiOiJSJyBVIFIgVScgUicgRicgVScgRiBSIFUgUicgVScgUiBVJyBmIFIgZiciLCJVYSI6IlIgVSBSJyBVIFInIFUnIFIyIFUnIFInIFUgUicgVSBSIiwiWSI6IkYgUiBVJyBSJyBVJyBSIFUgUicgRicgUiBVIFInIFUnIFInIEYgUiBGJyJ9Owpmb3IoY29uc3QgayBvZlsnT0xMJywnUExMJ10pZm9yKGNvbnN0IGMgb2YgRFtrXVswXSlpZihZV1tjWzBdXSl7Y1szXT1jWzFdO2NbMV09WVdbY1swXV07Y1syXT0nUmVwb3J0ZWQgYXMgWWloZW5nIFdhbmdcdTIwMTlzJ31lbHNlIGNbMl09J1N0YW5kYXJkIGFsZyAoaGlzIG5vdCBjb25maXJtZWQpJzsKbGV0IGRvbmU9e30sdGFiPSdIb21lJyxzaG93bj1bXTt0cnl7ZG9uZT1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5jdWJlU2Nob29sKXx8e319Y2F0Y2goZSl7fQpjb25zdCAkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmxldCBmaWx0PSdBbGwnOwpjb25zdCBHUk9VUD17QmVnaW5uZXI6J0JlZ2lubmVyJywnMngyJzonMngyJyxGMkw6J0YyTCcsJzItTG9vayc6J0xhc3QgbGF5ZXInLE9MTDonTGFzdCBsYXllcicsUExMOidMYXN0IGxheWVyJ307CmNvbnN0IElORk89e0JlZ2lubmVyOlsnRWFzeScsJ1NvbHZlIHlvdXIgZmlyc3QgY3ViZSwgb25lIHN0ZXAgYXQgYSB0aW1lLiddLCcyLUxvb2snOlsnSW50ZXJtZWRpYXRlJywnRmluaXNoIHRoZSBsYXN0IGxheWVyIHdpdGggYSBzbWFsbCBzZXQgb2YgYWxnb3JpdGhtcy4nXSxGMkw6WydJbnRlcm1lZGlhdGUnLCdQYWlyIGFuZCBpbnNlcnQgY29ybmVycyBhbmQgZWRnZXMgdG9nZXRoZXIuJ10sT0xMOlsnQWR2YW5jZWQnLCdUdXJuIHRoZSB3aG9sZSB0b3AgZmFjZSB5ZWxsb3cgaW4gb25lIGdvLiddLFBMTDpbJ0FkdmFuY2VkJywnTW92ZSB0aGUgbGFzdCBwaWVjZXMgaW50byBwbGFjZS4nXSwnMngyJzpbJ0Vhc3knLCdUaGUgT3J0ZWdhIG1ldGhvZCBmb3IgdGhlIHNtYWxsIGN1YmUuJ10sJ1ZpZGVvIGNvYWNoJzpbJ0FueSBsZXZlbCcsJ1VwbG9hZCBhIHNvbHZlIGFuZCBzZWUgd2hlcmUgeW91IGxvc2UgdGltZS4nXX07CmNvbnN0IElDT049e0JlZ2lubmVyOlsnIzJmZDM2YicsJ00yNCA0NFYyNE0yNCAyNkMyNCAxNCAxNCAxMiA4IDEyYzAgMTAgNiAxNSAxNiAxNE0yNCAyMmMwLTEyIDEwLTE2IDE2LTE2IDAgMTEtNiAxNy0xNiAxNiddLApBbGdvcml0aG1zOlsnIzdiNzJmZicsJ00yNyA0IDEwIDI3aDEybC0zIDE3IDE5LTI1SDI1eiddLCdWaWRlbyBjb2FjaCc6WycjZmY2YjZiJywnTTYgMTNoMjV2MjJINnpNMzEgMjFsMTEtN3YyMGwtMTEtNyddLAonMngyJzpbJyNlMGMwMzQnLCdNOCA4aDE0djE0SDh6TTI2IDhoMTR2MTRIMjZ6TTggMjZoMTR2MTRIOHpNMjYgMjZoMTR2MTRIMjZ6J10sJzItTG9vayc6WycjM2ZjN2U4JywnTTIgMjRzOC0xMyAyMi0xMyAyMiAxMyAyMiAxMy04IDEzLTIyIDEzUzIgMjQgMiAyNHpNMjQgMThhNiA2IDAgMSAwIC4xIDAnXSwKRjJMOlsnI2ZmOWQzZCcsJ000IDEyaDE4djI0SDR6TTI2IDEyaDE4djI0SDI2ek0yMiAyNGg0J10sT0xMOlsnI2ZmZDUwMCcsJ00yNCAxNGExMCAxMCAwIDEgMCAuMSAwTTI0IDJ2Nk0yNCA0MHY2TTIgMjRoNk00MCAyNGg2TTkgOWw0IDRNMzUgMzVsNCA0TTM5IDlsLTQgNE0xMyAzNWwtNCA0J10sClBMTDpbJyNmZjZmYjUnLCdNOCAxOGgzMGwtOC05TTQwIDMwSDEwbDggOSddfTsKLy8gM0QgY3ViZSBpY29uczogZWFjaCBzaG93cyB0aGUgcGllY2VzIHRoYXQgYXJlIHNvbHZlZCBhZnRlciB0aGF0IHN0ZXAKZnVuY3Rpb24gY3ViZShrKXtjb25zdCB0d289az09JzJ4Mic7bGV0IGg9Jyc7CmNvbnN0IFA9KHgseSx6KT0+YCR7NTArKHgteikqMjh9LCR7NTArKHgreikqMTYteSozMn1gOwpmb3IoY29uc3QgdCBvZiBIT01FKXtjb25zdFt4LHksel09dC5wLGE9dC5uLmZpbmRJbmRleCh2PT52KTtpZih0Lm5bYV08MHx8KHR3byYmKCF4fHwheXx8IXopKSljb250aW51ZTsKY29uc3QgdG9wPWE9PTEsY2VuPXQucC5maWx0ZXIodj0+dikubGVuZ3RoPT0xLG1pZD0hdG9wJiYoYT09MD96OngpPT0wLGxvdz0hdG9wJiZ5PDEsY3Jvc3M9dG9wJiYoIXh8fCF6KTsKY29uc3Qgb249eycxJzpjZW58fG1pZCYmeT09LTEsJzInOmNlbnx8bWlkJiZ5PT0tMXx8IXRvcCYmeT09LTEsJzMnOmNlbnx8bG93LCc0JzpjZW58fGxvd3x8Y3Jvc3MsJzUnOmNlbnx8bG93fHxjcm9zc3x8bWlkLCc2JzohKHRvcCYmeCYmeiksJzcnOnRydWUsCkJlZ2lubmVyOnRydWUsRjJMOmNlbnx8bG93LCcyLUxvb2snOmNlbnx8bG93fHxjcm9zcyxPTEw6Y2VufHxsb3d8fHRvcCxQTEw6dHJ1ZSwnMngyJzp0cnVlLEFsZ29yaXRobXM6dHJ1ZSwnVmlkZW8gY29hY2gnOnRydWV9W2tdOwpjb25zdCBvPVswLDEsMl0uZmlsdGVyKGk9PmkhPWEpLHN6PXR3bz8uNToxLzMscT1bWy0xLC0xXSxbMSwtMV0sWzEsMV0sWy0xLDFdXS5tYXAoZD0+e2NvbnN0IHY9dC5wLm1hcChjPT50d28/YyouNTpjKjIvMyk7dlthXT10Lm5bYV07dltvWzBdXSs9ZFswXSpzejt2W29bMV1dKz1kWzFdKnN6O3JldHVybiBQKC4uLnYpfSk7CmxldCBjb2w9b24/Q09MW3QuY106JyM1ZDViNjYnO2lmKGs9PSdQTEwnJiYhdG9wJiZ5PT0xJiZtaWQpY29sPUNPTFthPT0wPzQ6Ml07CmgrPWA8cG9seWdvbiBwb2ludHM9IiR7cS5qb2luKCcgJyl9IiBmaWxsPSIke2NvbH0iIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+YH0KaWYoaz09J1ZpZGVvIGNvYWNoJyloKz0nPGNpcmNsZSBjeD0iNzYiIGN5PSI3NiIgcj0iMjAiIGZpbGw9IiNlNTM4M2IiLz48cGF0aCBkPSJNNzAgNjZ2MjBsMTYtMTB6IiBmaWxsPSIjZmZmIi8+JzsKcmV0dXJuYDxzdmcgY2xhc3M9ImN1YmUiIHZpZXdCb3g9Ii05IC0xNyAxMTggMTM0Ij4ke2h9PC9zdmc+YH0KY29uc3QgdGh1bWI9Y3ViZTsKY29uc3Qgcm93PShrLHRpdGxlLHBpYyxib2R5KT0+YDxidXR0b24gY2xhc3M9InRpbGUiIGRhdGEtdD0iJHtrfSI+JHtwaWN9PHNwYW4+PGI+JHt0aXRsZX08L2I+JHtib2R5fTwvc3Bhbj48L2J1dHRvbj5gOwpmdW5jdGlvbiBob21lKCl7aWYodGFiPT0nSG9tZScpeyQoJ2hvbWUnKS5pbm5lckhUTUw9cm93KCdCZWdpbm5lcicsJ1R1dG9yaWFscycsdGh1bWIoJ0JlZ2lubmVyJyksJzxzcGFuPlN0YXJ0IGxlYXJuaW5nIHN0ZXAgYnkgc3RlcDwvc3Bhbj4nKStyb3coJ0FsZ29yaXRobXMnLCdBbGdvcml0aG1zJyx0aHVtYignQWxnb3JpdGhtcycpLCc8c3Bhbj5GaW5kIHRoZSByaWdodCBhbGdzIGZhc3Q8L3NwYW4+Jykrcm93KCdWaWRlbyBjb2FjaCcsJ1ZpZGVvIGNvYWNoJyx0aHVtYignVmlkZW8gY29hY2gnKSwnPHNwYW4+RmluZCB3aGVyZSB5b3VyIHNvbHZlcyBsb3NlIHRpbWU8L3NwYW4+Jykrcm93KCcyeDInLCcyeDIgY3ViZScsdGh1bWIoJzJ4MicpLCc8c3Bhbj5MZWFybiB0aGUgT3J0ZWdhIG1ldGhvZDwvc3Bhbj4nKTtyZXR1cm59CmNvbnN0IGc9WydBbGwnLCdCZWdpbm5lcicsJ0YyTCcsJ0xhc3QgbGF5ZXInLCcyeDInXTsKJCgnaG9tZScpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0icGlsbHMiPiR7Zy5tYXAoeD0+YDxidXR0b24gY2xhc3M9IiR7eD09ZmlsdD8nb24nOicnfSIgZGF0YS1mPSIke3h9Ij4ke3h9PC9idXR0b24+YCkuam9pbignJyl9PC9kaXY+YCtPYmplY3Qua2V5cyhHUk9VUCkuZmlsdGVyKGs9PmZpbHQ9PSdBbGwnfHxHUk9VUFtrXT09ZmlsdCkubWFwKGs9Pntjb25zdFtsdix0XT1JTkZPW2tdO3JldHVybiByb3coayxrLHRodW1iKGspLGA8c21hbGwgY2xhc3M9IiR7bHZbMF19Ij7ilq4gJHtsdi50b0xvd2VyQ2FzZSgpfSDigKIgJHtEW2tdWzBdLmxlbmd0aH0gJHtEW2tdWzFdPydhbGdzJzonc3RlcHMnfTwvc21hbGw+PHNwYW4+JHt0fTwvc3Bhbj5gKX0pLmpvaW4oJycpfQpjb25zdCBoaXN0PVtdOwpmdW5jdGlvbiByZW5kZXIoKXskKCdiaycpLmhpZGRlbj10YWI9PSdIb21lJztjb25zdCB2aWQ9dGFiPT0nVmlkZW8gY29hY2gnLGhtPXRhYj09J0hvbWUnfHx0YWI9PSdBbGdvcml0aG1zJzsKJCgndGFicycpLmlubmVySFRNTD1bJ0hvbWUnLCdBbGdvcml0aG1zJywuLi5PYmplY3Qua2V5cyhEKSwnVmlkZW8gY29hY2gnXS5tYXAoaz0+YDxidXR0b24gZGF0YS10PSIke2t9Ij4ke2t9IOKAujwvYnV0dG9uPmApLmpvaW4oJycpOwokKCd0aXRsZScpLmlubmVySFRNTD10YWI9PSdIb21lJz8nTGVhcm4gZXZlcnk8YnI+PGVtPmFsZ29yaXRobS48L2VtPic6dGFiPT0nQWxnb3JpdGhtcyc/Jyc6dGFiOwokKCdob21lJykuaGlkZGVuPSFobTskKCdjb2FjaCcpLmhpZGRlbj0hdmlkO2Zvcihjb25zdCBpIG9mWydxJywnbGlzdCcsJ3Byb2cnXSkkKGkpLmhpZGRlbj12aWR8fGhtOwppZihobSl7aG9tZSgpOyQoJ3BiJykuaGlkZGVuPXRydWU7cmV0dXJufWlmKHZpZCl7JCgncGInKS5oaWRkZW49dHJ1ZTtyZXR1cm59CmNvbnN0W2Nhc2VzLHR5cGVdPURbdGFiXSxxPSQoJ3EnKS52YWx1ZS50b0xvd2VyQ2FzZSgpOwokKCd0YWJzJykuaW5uZXJIVE1MPVsnSG9tZScsLi4uT2JqZWN0LmtleXMoRCksJ1ZpZGVvIGNvYWNoJ10ubWFwKGs9PmA8YnV0dG9uIGNsYXNzPSIke2s9PXRhYj8nb24nOicnfSIgZGF0YS10PSIke2t9Ij4ke2t9PC9idXR0b24+YCkuam9pbignJyk7CnNob3duPWNhc2VzLmZpbHRlcihjPT4oY1swXSsnICcrY1sxXSkudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxKSk7CiQoJ3Byb2cnKS50ZXh0Q29udGVudD1gJHtjYXNlcy5maWx0ZXIoYz0+eHBbdGFiK2NbMF1dKS5sZW5ndGh9IG9mICR7Y2FzZXMubGVuZ3RofSBsZWFybmVkIGluICR7dGFifWA7CiQoJ2xpc3QnKS5pbm5lckhUTUw9c2hvd24ubWFwKChbbixhbF0saSk9PmA8ZGl2IGNsYXNzPSJjIiByb2xlPSJidXR0b24iIHRhYmluZGV4PSIwIiBkYXRhLWk9IiR7aX0iPiR7dHlwZT9zdmcoYWwsa2luZChuKSk6Y3ViZShuWzBdKX08ZGl2PjxkaXY+JHtkb25lW3RhYituXSYmeHBbdGFiK25dPyfinJMgJzonJ30ke259PC9kaXY+PGRpdiBjbGFzcz0iYWxnIj4ke2FsfTwvZGl2PjwvZGl2PjwvZGl2PmApLmpvaW4oJycpfHwnPHA+Tm8gbWF0Y2guIFRyeSBhbm90aGVyIG5hbWUgb3IgbW92ZS48L3A+JzsKJCgncGInKS5oaWRkZW49IXR5cGV9CiQoJ21iJykub25jbGljaz0oKT0+eyQoJ3RhYnMnKS5oaWRkZW49ISQoJ3RhYnMnKS5oaWRkZW59OwokKCdiaycpLm9uY2xpY2s9KCk9PntpZighJCgndGFicycpLmhpZGRlbil7JCgndGFicycpLmhpZGRlbj10cnVlO3JldHVybn1pZighJCgnZHJpbGwnKS5oaWRkZW4peyQoJ2RyaWxsJykuaGlkZGVuPXRydWU7cmV0dXJufXRhYj1oaXN0LnBvcCgpfHwnSG9tZSc7JCgncScpLnZhbHVlPScnO3JlbmRlcigpO3Njcm9sbFRvKDAsMCl9OwokKCdoYicpLm9uY2xpY2s9KCk9PntpZih0YWIhPSdIb21lJyloaXN0LnB1c2godGFiKTt0YWI9J0hvbWUnOyQoJ3RhYnMnKS5oaWRkZW49dHJ1ZTskKCdkcmlsbCcpLmhpZGRlbj10cnVlO3JlbmRlcigpfTsKJCgnaG9tZScpLm9uY2xpY2s9JCgndGFicycpLm9uY2xpY2s9ZT0+e2NvbnN0IGY9ZS50YXJnZXQuZGF0YXNldC5mO2lmKGYpe2ZpbHQ9ZjtyZW5kZXIoKTtyZXR1cm59Y29uc3QgdD1lLnRhcmdldC5jbG9zZXN0KCdbZGF0YS10XScpPy5kYXRhc2V0LnQ7aWYodCl7aWYodCE9dGFiKWhpc3QucHVzaCh0YWIpO3RhYj10OyQoJ3RhYnMnKS5oaWRkZW49dHJ1ZTtzY3JvbGxUbygwLDApOyQoJ2RyaWxsJykuaGlkZGVuPXRydWU7JCgncScpLnZhbHVlPScnO3JlbmRlcigpfX07CiQoJ3EnKS5vbmlucHV0PXJlbmRlcjsKY29uc3Qga2luZD1uPT50YWI9PScyLUxvb2snJiYvXkNvcm5lcnN8XkVkZ2VzOiAoVXxIJHxaKS8udGVzdChuKT8ncGxsJzpEW3RhYl1bMV07CmxldCB4cD17fSx1c2VkPVtdO3RyeXt4cD1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5jdWJlWFApfHx7fTt1c2VkPUpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmN1YmVVc2VkKXx8W119Y2F0Y2goZSl7fQpjb25zdCB3b3J0aD0oKT0+KHtCZWdpbm5lcjoxMCwnMngyJzoxMCwnMi1Mb29rJzoxNSxGMkw6MjAsUExMOjI1LE9MTDoyNX0pW3RhYl07CmNvbnN0IHRvdGFsPSgpPT5PYmplY3QudmFsdWVzKHhwKS5yZWR1Y2UoKGEsYik9PmErYiwwKTsKZnVuY3Rpb24gc2hvd1hQKCl7Y29uc3QgdD10b3RhbCgpOyQoJ3hwJykudGV4dENvbnRlbnQ9YOKaoSAke3R9IFhQIOKAoiBMZXZlbCAkezErTWF0aC5mbG9vcih0LzEwMCl9YH0KYXN5bmMgZnVuY3Rpb24gcHJvdmUoZixjKXtpZighZilyZXR1cm47Y29uc3QgZz10YWIsa2V5PWcrY1swXSxwdHM9d29ydGgoKSxtPSQoJ3BtJyksc2F5PXQ9Pm0udGV4dENvbnRlbnQ9dCxpZD1mLnNpemUrJzonK2YubGFzdE1vZGlmaWVkOwppZih1c2VkLmluY2x1ZGVzKGlkKSlyZXR1cm4gc2F5KCdUaGF0IHZpZGVvIHdhcyBhbHJlYWR5IHVzZWQuIEZpbG0gdGhpcyBjYXNlLicpOwokKCdwZicpLmRpc2FibGVkPXRydWU7c2F5KCdDaGVja2luZyB5b3VyIHZpZGVv4oCmJyk7CmNvbnN0IHY9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndmlkZW8nKSx1cmw9VVJMLmNyZWF0ZU9iamVjdFVSTChmKTt2Lm11dGVkPXRydWU7di5wbGF5c0lubGluZT10cnVlO3YucHJlbG9hZD0nYXV0byc7CnRyeXthd2FpdCBuZXcgUHJvbWlzZSgob2ssbm8pPT57c2V0VGltZW91dChubyw4MDAwKTt2Lm9ubG9hZGVkZGF0YT1vazt2Lm9uZXJyb3I9bm87di5zcmM9dXJsO3YubG9hZCgpfSk7CmlmKCEodi5kdXJhdGlvbj49MikpcmV0dXJuIHNheSgnVGhlIHZpZGVvIGlzIHRvbyBzaG9ydC4gU2hvdyB0aGUgd2hvbGUgY2FzZS4nKTsKbGV0IGxpbTt0cnl7bGltPXNhbXBsZSYmYXdhaXQgc2FtcGxlLmxpbWl0cygpfWNhdGNoKGUpe30KaWYobGltJiZsaW0uaW1hZ2VzKXtjb25zdCBjdj1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdjYW52YXMnKTtjdi53aWR0aD00ODA7Y3YuaGVpZ2h0PTQ4MCp2LnZpZGVvSGVpZ2h0L3YudmlkZW9XaWR0aDtjb25zdCBpbWdzPVtdOwpmb3IobGV0IGk9MDtpPDQ7aSsrKXthd2FpdCBzZWVrKHYsdi5kdXJhdGlvbiooaSsuNSkvNCk7Y3YuZ2V0Q29udGV4dCgnMmQnKS5kcmF3SW1hZ2UodiwwLDAsY3Yud2lkdGgsY3YuaGVpZ2h0KTtpbWdzLnB1c2goYXdhaXQgbmV3IFByb21pc2Uoaz0+Y3YudG9CbG9iKGssJ2ltYWdlL2pwZWcnLC43KSkpfQpjb25zdCByPWF3YWl0IHNhbXBsZSgnRG8gdGhlc2UgdmlkZW8gZnJhbWVzIHNob3cgYSBwZXJzb25cJ3MgaGFuZHMgaGFuZGxpbmcgYSB0d2lzdHkgcHV6emxlIGN1YmU/IEFuc3dlciBvbmx5IFlFUyBvciBOTy4nLHtpbWFnZXM6aW1nc30pOwppZighL3llcy9pLnRlc3Qoci50ZXh0KSlyZXR1cm4gc2F5KCdJIGNvdWxkIG5vdCBzZWUgaGFuZHMgYW5kIGEgY3ViZS4gVHJ5IGEgY2xlYXJlciB2aWRlby4nKX0KdXNlZC5wdXNoKGlkKTt4cFtrZXldPXB0cztkb25lW2tleV09dHJ1ZTsKdHJ5e2xvY2FsU3RvcmFnZS5jdWJlWFA9SlNPTi5zdHJpbmdpZnkoeHApO2xvY2FsU3RvcmFnZS5jdWJlVXNlZD1KU09OLnN0cmluZ2lmeSh1c2VkKTtsb2NhbFN0b3JhZ2UuY3ViZVNjaG9vbD1KU09OLnN0cmluZ2lmeShkb25lKX1jYXRjaChlKXt9CnNob3dYUCgpO3JlbmRlcigpO20udGV4dENvbnRlbnQ9YOKckyArJHtwdHN9IFhQYH0KY2F0Y2goZSl7c2F5KCdDb3VsZCBub3QgY2hlY2sgdGhhdCB2aWRlby4gVHJ5IGFnYWluIG9yIHVzZSBhbiBNUDQuJyl9CmZpbmFsbHl7VVJMLnJldm9rZU9iamVjdFVSTCh1cmwpO2lmKCQoJ3BmJykpJCgncGYnKS5kaXNhYmxlZD1mYWxzZX19CmNvbnN0IFU9WycnLCdVJywnVTInLCJVJyJdLFk9WycnLCd5JywneTInLCJ5JyJdLHJuZD1hPT5hW01hdGgucmFuZG9tKCkqYS5sZW5ndGh8MF07CmNvbnN0IHN0cj1tPT5tLm1hcCgoW2ssbl0pPT5rK1snJywnJywnMicsIiciXVtuXSkuam9pbignICcpOwpmdW5jdGlvbiB0aWR5KGEpe2NvbnN0IG89W107Zm9yKGNvbnN0W2ssbl1vZiBwYXJzZShhKSl7Y29uc3QgbD1vW28ubGVuZ3RoLTFdO2lmKGwmJmxbMF09PWspe2xbMV09KGxbMV0rbiklNDtpZighbFsxXSlvLnBvcCgpfWVsc2Ugby5wdXNoKFtrLG5dKX1yZXR1cm4gc3RyKG8pfQpjb25zdCBpbnY9YT0+c3RyKHBhcnNlKGEpLnJldmVyc2UoKS5tYXAoKFtrLG5dKT0+W2ssNC1uXSkpOwpjb25zdCBtaXJyb3I9YT0+c3RyKHBhcnNlKGEpLm1hcCgoW2ssbl0pPT5be1I6J0wnLEw6J1InLHI6J2wnLGw6J3InfVtrXXx8ayxrPT0neCd8fGs9PSdNJz9uOjQtbl0pKTsKY29uc3QgRVhUUkE9WyJSIFUgUicgVSBSIFUyIFInIiwiUiBVMiBSJyBVJyBSIFUnIFInIiwiTCcgVScgTCBVJyBMJyBVMiBMIiwiUicgVScgUiBVJyBSJyBVMiBSIiwiRiBSIFUgUicgVScgRiciLCJSIFUgUicgVScgUicgRiBSIEYnIiwiciBVIFInIFUnIHInIEYgUiBGJyIsIngnIFIgVScgUicgRCBSIFUgUicgRCcgeCIsIlInIEYgUicgQjIgUiBGJyBSJyBCMiBSMiIsIk0yIFUgTTIgVTIgTTIgVSBNMiIsInkgUicgVScgRicgVSBGIFIiLCJSIFUnIFInIFUgUiBVJyBSJyIsInknIFInIFUgUiBVJyBSJyBVIFIiLCJVIFIgVScgUiciLCJ5JyBVJyBSJyBVIFIiXTsKLy8gZmFzdCBtYXRjaGluZzogZWFjaCBzZXF1ZW5jZSBiZWNvbWVzIGEgc3RpY2tlciBwZXJtdXRhdGlvbgpjb25zdCBIT01FPXNvbHZlZCgpLGtleT10PT50LnAuam9pbigpK3Qubi5qb2luKCksSURYPXt9O0hPTUUuZm9yRWFjaCgodCxpKT0+SURYW2tleSh0KV09aSk7CmNvbnN0IENFTj1IT01FLm1hcCgodCxpKT0+dC5wLmZpbHRlcih4PT54KS5sZW5ndGg9PTE/aTotMSkuZmlsdGVyKGk9Pmk+PTApLFBDPUhPTUUubWFwKHQ9PkhPTUUubWFwKCh1LGopPT51LnAuam9pbigpPT10LnAuam9pbigpP2o6LTEpLmZpbHRlcihqPT5qPj0wKSksY2FjaGU9e307CmNvbnN0IHBlcm09YT0+Y2FjaGVbYV18fChjYWNoZVthXT1ydW4oc29sdmVkKCkscGFyc2UoYSkpLm1hcCh0PT5JRFhba2V5KHQpXSkpOwpmdW5jdGlvbiB2aWV3KFQsayxuKXtjb25zdCByYXc9VC5tYXAoaT0+SE9NRVtpXS5jKSxtYXA9W107Zm9yKGNvbnN0IGkgb2YgQ0VOKW1hcFtyYXdbaV1dPUhPTUVbaV0uYztjb25zdCBjPXJhdy5tYXAoeD0+bWFwW3hdKTsKcmV0dXJuIGMubWFwKCh2LGkpPT57Y29uc3QgdD1IT01FW2ldLFt4LHksel09dC5wOwppZihrPT0nZjJsJylyZXR1cm4gUENbaV0uc29tZShqPT5jW2pdPT0wKT85OnY7aWYoaz09J29sbCcpcmV0dXJuIHk9PTE/Kyh2PT0wKTp2OwppZihrPT0nMngyJylyZXR1cm4heHx8IXl8fCF6Pzk6L15QQkwvLnRlc3Qobik/djorKHY9PTApO3JldHVybiB2fSkuam9pbignJyl9CmNvbnN0IGpvaW49KGEsYik9PmEubWFwKGk9PmJbaV0pOwpmdW5jdGlvbiBzb2x1dGlvbnMoYyl7Y29uc3RbbixhbCwsb2xkXT1jLGs9a2luZChuKSx3YW50PXZpZXcocGVybShhbCksayxuKSxvdXQ9W2FsXTtpZihvbGQpb3V0LnB1c2gob2xkKTsKY29uc3QgcG9vbD1uZXcgU2V0KEVYVFJBKTtmb3IoY29uc3QgZyBpbiBEKWlmKGchPSdCZWdpbm5lcicpZm9yKGNvbnN0IGUgb2YgRFtnXVswXSlwb29sLmFkZChlWzFdKTsKZm9yKGNvbnN0IGEgb2ZbLi4ucG9vbF0pcG9vbC5hZGQoaW52KGEpKTtmb3IoY29uc3QgYSBvZlsuLi5wb29sXSlwb29sLmFkZChtaXJyb3IoYSkpOwpjb25zdCBmb3VuZD1bXSxwb3N0PWs9PSdwbGwnfHwvXlBCTC8udGVzdChuKT9VOlsnJ107CmZvcihjb25zdCBjYW5kIG9mWy4uLnBvb2xdLnNvcnQoKGEsYik9PnBhcnNlKGEpLmxlbmd0aC1wYXJzZShiKS5sZW5ndGgpKXtjb25zdCBDPXBlcm0oY2FuZCk7CnNlYXJjaDpmb3IoY29uc3QgciBvZiBZKXtjb25zdCBSPXBlcm0ocik7Zm9yKGNvbnN0IHByZSBvZiBVKXtjb25zdCBUPWpvaW4oam9pbihwZXJtKHByZSksUiksQyk7Zm9yKGNvbnN0IHEgb2YgcG9zdClpZih2aWV3KGpvaW4oVCxwZXJtKHEpKSxrLG4pPT13YW50KXtmb3VuZC5wdXNoKHRpZHkoYCR7cHJlfSAke3J9ICR7Y2FuZH0gJHtxfWApKTticmVhayBzZWFyY2h9fX0KaWYoZm91bmQubGVuZ3RoPjUpYnJlYWt9CmZvcihjb25zdCBmIG9mIGZvdW5kLnNvcnQoKGEsYik9PnBhcnNlKGEpLmxlbmd0aC1wYXJzZShiKS5sZW5ndGgpKWlmKG91dC5sZW5ndGg8MyYmIW91dC5zb21lKG89PnRpZHkobyk9PWYpKW91dC5wdXNoKGYpO3JldHVybiBvdXR9CmZ1bmN0aW9uIHNjcmFtYmxlcyhjLHNvbHMpe2NvbnN0IG91dD1uZXcgU2V0KCksaz1raW5kKGNbMF0pO2ZvcihsZXQgaT0wO2k8NDAmJm91dC5zaXplPDM7aSsrKXsKaWYoY1swXT09JzEuIFdoaXRlIGNyb3NzJyl7b3V0LmFkZCh0aWR5KEFycmF5LmZyb20oe2xlbmd0aDo4fSwoKT0+cm5kKFsuLi4nVURSTEZCJ10pK3JuZChbJycsJzInLCInIl0pKS5qb2luKCcgJykpKTtjb250aW51ZX0KY29uc3QgZXh0cmE9az09J29sbCcmJnRhYj09J09MTCc/aW52KHJuZChELlBMTFswXSlbMV0pOms9PSdmMmwnP2ludihybmQoRC5PTExbMF0pWzFdKTonJzsKb3V0LmFkZCh0aWR5KGAke3JuZChVKX0gJHtleHRyYX0gJHtpbnYocm5kKHNvbHMpKX0gJHtybmQoVSl9YCkpfXJldHVyblsuLi5vdXRdfQpmdW5jdGlvbiBvcGVuXyhjKXtjb25zdFtuLGFsLHRdPWMsdHlwZT1EW3RhYl1bMV0sZD0kKCdkcmlsbCcpLHNvbHM9dHlwZT9zb2x1dGlvbnMoYyk6W2FsXTtkLmhpZGRlbj1mYWxzZTsKY29uc3QgbGlzdD1hPT5hLm1hcCh4PT5gPHAgY2xhc3M9ImFsZyI+JHt4fTwvcD5gKS5qb2luKCcnKTsKZC5pbm5lckhUTUw9YDxwPjxidXR0b24gaWQ9ImNsIj5DbG9zZTwvYnV0dG9uPjwvcD4ke3R5cGU/c3ZnKGFsLGtpbmQobikpOicnfTxoMj4ke259PC9oMj48cCBjbGFzcz0iZCI+JHt0fHwnJ308L3A+PGgzPlNvbHV0aW9uczwvaDM+JHtsaXN0KHNvbHMpfTxoMz5FeGFtcGxlIHNjcmFtYmxlczwvaDM+PHNtYWxsPlN0YXJ0IHNvbHZlZCwgeWVsbG93IG9uIHRvcCwgZ3JlZW4gaW4gZnJvbnQuPC9zbWFsbD48ZGl2IGlkPSJzYyI+JHtsaXN0KHNjcmFtYmxlcyhjLHNvbHMpKX08L2Rpdj48cD48YnV0dG9uIGlkPSJucyI+TmV3IHNjcmFtYmxlczwvYnV0dG9uPjwvcD4ke2RvbmVbdGFiK25dJiZ4cFt0YWIrbl0/YDxwPjxiPuKckyBEb25lIOKAoiArJHt4cFt0YWIrbl19IFhQIGVhcm5lZDwvYj48L3A+YDpgPHA+PGI+RWFybiAke3dvcnRoKCl9IFhQPC9iPjxicj48c21hbGw+VXBsb2FkIGEgdmlkZW8gb2YgeW91IGRvaW5nIHRoaXMgY2FzZS48L3NtYWxsPjwvcD48aW5wdXQgdHlwZT0iZmlsZSIgaWQ9InBmIiBhY2NlcHQ9InZpZGVvLyoiIGFyaWEtbGFiZWw9IlVwbG9hZCBwcm9vZiB2aWRlbyI+PHAgaWQ9InBtIj48L3A+YH1gOwokKCdjbCcpLm9uY2xpY2s9KCk9PmQuaGlkZGVuPXRydWU7JCgnbnMnKS5vbmNsaWNrPSgpPT4kKCdzYycpLmlubmVySFRNTD1saXN0KHNjcmFtYmxlcyhjLHNvbHMpKTsKaWYoJCgncGYnKSkkKCdwZicpLm9uY2hhbmdlPWU9PnByb3ZlKGUudGFyZ2V0LmZpbGVzWzBdLGMpOwpkLnNjcm9sbEludG9WaWV3KCl9CiQoJ2xpc3QnKS5vbmNsaWNrPWU9Pntjb25zdCBjPWUudGFyZ2V0LmNsb3Nlc3QoJ1tkYXRhLWldJyk7aWYoYylvcGVuXyhzaG93bltjLmRhdGFzZXQuaV0pfTsKJCgnbGlzdCcpLm9ua2V5ZG93bj1lPT57aWYoZS5rZXk9PSdFbnRlcid8fGUua2V5PT0nICcpe2UucHJldmVudERlZmF1bHQoKTtlLnRhcmdldC5jbGljaygpfX07CiQoJ3BiJykub25jbGljaz0oKT0+e2NvbnN0IGxlZnQ9c2hvd24uZmlsdGVyKGM9PiF4cFt0YWIrY1swXV0pLHBvb2w9bGVmdC5sZW5ndGg/bGVmdDpzaG93bjtpZighcG9vbC5sZW5ndGgpcmV0dXJuOwpjb25zdCBjPXJuZChwb29sKSxzYz1zY3JhbWJsZXMoYyxbY1sxXV0pWzBdLGQ9JCgnZHJpbGwnKTtkLmhpZGRlbj1mYWxzZTsKZC5pbm5lckhUTUw9YCR7c3ZnKGNbMV0sa2luZChjWzBdKSl9PHAgY2xhc3M9ImFsZyI+JHtzY308L3A+PHA+PGJ1dHRvbiBpZD0icnYiPlNob3cgYW5zd2VyPC9idXR0b24+PC9wPmA7JCgncnYnKS5vbmNsaWNrPSgpPT5vcGVuXyhjKX07CnJlbmRlcigpOwpjb25zdCBuYW1lcz1bJ1N0YXJ0JywnQ3Jvc3MgZG9uZScsJ0YyTCBkb25lJywnT0xMIGRvbmUnLCdTb2x2ZWQnXTtsZXQgVD1bXSxzYW1wbGU9bnVsbDsKKGFzeW5jKCk9Pnt0cnl7c2FtcGxlPWF3YWl0IHdpbmRvdy5jbGF1ZGU/LnVzZSgnc2FtcGxlJyl9Y2F0Y2goZSl7fX0pKCk7CmZ1bmN0aW9uIG1hcmtzKCl7JCgnbWFya3MnKS5pbm5lckhUTUw9bmFtZXMubWFwKChuLGkpPT5gPGJ1dHRvbiBkYXRhLWk9IiR7aX0iPiR7bn0ke1RbaV0hPW51bGw/JyAnK1RbaV0udG9GaXhlZCgxKSsncyc6Jyd9PC9idXR0b24+YCkuam9pbignJyl9bWFya3MoKTtzaG93WFAoKTsKJCgnbWFya3MnKS5vbmNsaWNrPWU9Pntjb25zdCBpPWUudGFyZ2V0LmRhdGFzZXQuaTtpZihpIT1udWxsKXtUW2ldPSQoJ3YnKS5jdXJyZW50VGltZTttYXJrcygpfX07CiQoJ3ZmJykub25jaGFuZ2U9ZT0+e2NvbnN0IGY9ZS50YXJnZXQuZmlsZXNbMF07aWYoZil7JCgndicpLnNyYz1VUkwuY3JlYXRlT2JqZWN0VVJMKGYpO1Q9W107bWFya3MoKTskKCdvdXQnKS50ZXh0Q29udGVudD0nJ319OwpmdW5jdGlvbiBzZWVrKHYsdCl7cmV0dXJuIG5ldyBQcm9taXNlKChvayxubyk9Pntjb25zdCBoPXNldFRpbWVvdXQobm8sNTAwMCk7di5vbnNlZWtlZD0oKT0+e2NsZWFyVGltZW91dChoKTtvaygpfTt2LmN1cnJlbnRUaW1lPXR9KX0KJCgnZ28nKS5vbmNsaWNrPWFzeW5jKCk9Pntjb25zdCB2PSQoJ3YnKSxvPSQoJ291dCcpO2lmKCF2LmR1cmF0aW9uKXtvLnRleHRDb250ZW50PSdDaG9vc2UgYSB2aWRlbyBmaXJzdC4nO3JldHVybn0KJCgnZ28nKS5kaXNhYmxlZD10cnVlO3YucGF1c2UoKTt0cnl7CmNvbnN0IGE9VFswXT8/MCxiPVRbNF0/P3YuZHVyYXRpb247aWYoIShiPmEpfHwhaXNGaW5pdGUoYil8fGItYT4xODApe28udGV4dENvbnRlbnQ9J01hcmsgU3RhcnQgYW5kIFNvbHZlZCBhcm91bmQgb25lIHNvbHZlICh1cCB0byAzIG1pbnV0ZXMpLic7cmV0dXJufQpvLnRleHRDb250ZW50PSdXYXRjaGluZyB5b3VyIHNvbHZl4oCmJzsKY29uc3QgYz1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdjYW52YXMnKSx4PWMuZ2V0Q29udGV4dCgnMmQnLHt3aWxsUmVhZEZyZXF1ZW50bHk6dHJ1ZX0pO2Mud2lkdGg9NjQ7Yy5oZWlnaHQ9MzY7CmxldCBwcmV2LHN0aWxsPW51bGwscGF1c2VzPVtdO2NvbnN0IHN0ZXA9TWF0aC5tYXgoLjE1LChiLWEpLzMwMCk7CmZvcihsZXQgdD1hO3Q8Yjt0Kz1zdGVwKXthd2FpdCBzZWVrKHYsdCk7eC5kcmF3SW1hZ2UodiwwLDAsNjQsMzYpO2NvbnN0IGQ9eC5nZXRJbWFnZURhdGEoMCwwLDY0LDM2KS5kYXRhOwpsZXQgbT0wO2lmKHByZXYpZm9yKGxldCBpPTA7aTxkLmxlbmd0aDtpKz00KW0rPU1hdGguYWJzKGRbaSsxXS1wcmV2W2krMV0pOwpjb25zdCBxPXByZXYmJm0vMjMwNDwzO3ByZXY9ZDtpZihxJiZzdGlsbD09bnVsbClzdGlsbD10LXN0ZXA7aWYoIXEmJnN0aWxsIT1udWxsKXtpZih0LXN0aWxsPj0uNilwYXVzZXMucHVzaChbc3RpbGwsdF0pO3N0aWxsPW51bGx9fQppZihzdGlsbCE9bnVsbCYmYi1zdGlsbD49LjYpcGF1c2VzLnB1c2goW3N0aWxsLGJdKTsKbGV0IHI9YFNvbHZlIHRpbWU6ICR7KGItYSkudG9GaXhlZCgxKX1zXG5QYXVzZXM6ICR7cGF1c2VzLmxlbmd0aD9wYXVzZXMubWFwKChbcyxlXSk9PmBhdCAke3MudG9GaXhlZCgxKX1zIGZvciAkeyhlLXMpLnRvRml4ZWQoMSl9c2ApLmpvaW4oJywgJyk6J25vbmUgb3ZlciAwLjZzIGZvdW5kJ31cbmA7CmlmKFswLDEsMiwzLDRdLmV2ZXJ5KGk9PlRbaV0hPW51bGwpJiZULmV2ZXJ5KCh0LGkpPT4haXx8dD5UW2ktMV0pKXsKY29uc3QgZ29hbD1bMTIsNTAsMTgsMjBdLHRpcD1bJ1BsYW4gdGhlIHdob2xlIGNyb3NzIGR1cmluZyBpbnNwZWN0aW9uLicsJ1R1cm4gc2xvd2VyIGFuZCBsb29rIGZvciB0aGUgbmV4dCBwYWlyIHdoaWxlIGluc2VydGluZyB0aGlzIG9uZS4nLCdEcmlsbCBPTEwgY2FzZXMgaW4gdGhpcyBhcHAgdW50aWwgeW91IHJlY29nbmlzZSB0aGVtIGluc3RhbnRseS4nLCdEcmlsbCBQTEwgcmVjb2duaXRpb24gYW5kIGZpbmdlciB0cmlja3MuJ107ClsnQ3Jvc3MnLCdGMkwnLCdPTEwnLCdQTEwnXS5mb3JFYWNoKChuLGkpPT57Y29uc3QgcGM9KFRbaSsxXS1UW2ldKS8oYi1hKSoxMDA7cis9YFxuJHtufTogJHsoVFtpKzFdLVRbaV0pLnRvRml4ZWQoMSl9cyAoJHtwYy50b0ZpeGVkKDApfSUsIHJvdWdoIGd1aWRlICR7Z29hbFtpXX0lKSR7cGM+Z29hbFtpXSoxLjI/Jy4gJyt0aXBbaV06Jyd9YH0pfQplbHNlIHIrPSdcbk1hcmsgYWxsIGZpdmUgc3RlcHMgaW4gb3JkZXIgdG8gc2VlIHdoaWNoIHN0ZXAgY29zdHMgeW91IHRoZSBtb3N0Lic7Cm8udGV4dENvbnRlbnQ9cjsKY29uc3QgbGltPXNhbXBsZSYmYXdhaXQgc2FtcGxlLmxpbWl0cygpOwppZihsaW0mJmxpbS5pbWFnZXMpe2NvbnN0IGltZ3M9W10sYmlnPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2NhbnZhcycpO2JpZy53aWR0aD00ODA7YmlnLmhlaWdodD00ODAqdi52aWRlb0hlaWdodC92LnZpZGVvV2lkdGg7CmZvcihsZXQgaT0wO2k8ODtpKyspe2F3YWl0IHNlZWsodixhKyhiLWEpKihpKy41KS84KTtiaWcuZ2V0Q29udGV4dCgnMmQnKS5kcmF3SW1hZ2UodiwwLDAsYmlnLndpZHRoLGJpZy5oZWlnaHQpO2ltZ3MucHVzaChhd2FpdCBuZXcgUHJvbWlzZShrPT5iaWcudG9CbG9iKGssJ2ltYWdlL2pwZWcnLC43KSkpfQpvLnRleHRDb250ZW50PXIrJ1xuXG5Db2FjaCBpcyBsb29raW5n4oCmJzsKY29uc3QgcmVzPWF3YWl0IHNhbXBsZShgVGhlc2UgYXJlIDggc3RpbGwgZnJhbWVzLCBpbiBvcmRlciwgZnJvbSBvbmUgc3BlZWRjdWJlIHNvbHZlLiBUaW1pbmcgZGF0YTpcbiR7cn1cbkFzIGEgY29hY2gsIGdpdmUgdXAgdG8gNCBzaG9ydCBwbGFpbi10ZXh0IHRpcHMgb24gd2hhdCBpcyB2aXNpYmx5IHdyb25nIChncmlwLCBoYW5kIHBvc2l0aW9uLCBjdWJlIHJvdGF0aW9ucywgcHJvZ3Jlc3MgcGVyIHN0ZXApLiBZb3UgY2Fubm90IHNlZSBpbmRpdmlkdWFsIHR1cm5zLCBzbyBuZXZlciBpbnZlbnQgbW92ZXMuIFNheSBpZiB0aGUgZnJhbWVzIGFyZSB0b28gdW5jbGVhci5gLHtpbWFnZXM6aW1ncyxvblRleHQ6KHt0ZXh0fSk9Pm8udGV4dENvbnRlbnQ9cisnXG5cbkNvYWNoOiAnK3RleHR9KTsKby50ZXh0Q29udGVudD1yKydcblxuQ29hY2g6ICcrcmVzLnRleHR9CmVsc2Ugby50ZXh0Q29udGVudD1yKydcblxuQUkgdGlwcyBvbiB0aGUgcGljdHVyZXMgYXJlIG5vdCBhdmFpbGFibGUgaW4gdGhpcyB2aWV3Lic7Cn1jYXRjaChlKXtvLnRleHRDb250ZW50Kz0nXG5cbkNvdWxkIG5vdCBmaW5pc2ggdGhlIGNoZWNrLiBUcnkgYWdhaW4sIG9yIHVzZSBhIHNob3J0ZXIgTVA0IHZpZGVvLid9CmZpbmFsbHl7JCgnZ28nKS5kaXNhYmxlZD1mYWxzZX19Owo8L3NjcmlwdD48L2JvZHk+PC9odG1sPgo="),c=>c.charCodeAt(0)));
+addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data==='timer')goPage(0)});
+curPage=-1;pager.scrollLeft=0;dotBtns.forEach((b,j)=>b.classList.toggle('on',j===0));})()</script>
+</body>
+</html>
